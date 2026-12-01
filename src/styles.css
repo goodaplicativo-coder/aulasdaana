@@ -70,29 +70,55 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-math: var(--math);
+  --color-math-soft: var(--math-soft);
+  --color-math-foreground: var(--math-foreground);
+  --color-chemistry: var(--chemistry);
+  --color-chemistry-soft: var(--chemistry-soft);
+  --color-chemistry-foreground: var(--chemistry-foreground);
+  --color-physics: var(--physics);
+  --color-physics-soft: var(--physics-soft);
+  --color-physics-foreground: var(--physics-foreground);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
+  --color-surface: var(--surface);
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 0.875rem;
+  --background: oklch(0.984 0.003 247.858);
+  --surface: oklch(1 0 0);
+  --foreground: oklch(0.208 0.042 265.755);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.208 0.042 265.755);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.208 0.042 265.755);
+  --primary: oklch(0.546 0.215 262.881);
   --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
+  --secondary: oklch(0.955 0.014 254.604);
   --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
+  --muted: oklch(0.955 0.009 247.896);
+  --muted-foreground: oklch(0.495 0.036 257.417);
+  --accent: oklch(0.942 0.025 256.848);
   --accent-foreground: oklch(0.208 0.042 265.755);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.912 0.014 255.508);
+  --input: oklch(0.912 0.014 255.508);
+  --ring: oklch(0.546 0.215 262.881);
+  --math: oklch(0.546 0.215 262.881);
+  --math-soft: oklch(0.948 0.028 255.5);
+  --math-foreground: oklch(0.424 0.199 265.638);
+  --chemistry: oklch(0.596 0.145 163.225);
+  --chemistry-soft: oklch(0.95 0.036 163.225);
+  --chemistry-foreground: oklch(0.432 0.11 166.3);
+  --physics: oklch(0.511 0.215 276.966);
+  --physics-soft: oklch(0.945 0.032 276.966);
+  --physics-foreground: oklch(0.398 0.17 277.366);
+  --whatsapp: oklch(0.627 0.194 149.214);
+  --whatsapp-foreground: oklch(0.99 0.003 150);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -142,6 +168,18 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
+  --surface: oklch(0.18 0.035 265);
+  --math: oklch(0.66 0.19 260);
+  --math-soft: oklch(0.25 0.06 260);
+  --math-foreground: oklch(0.88 0.08 255);
+  --chemistry: oklch(0.68 0.15 163);
+  --chemistry-soft: oklch(0.24 0.05 163);
+  --chemistry-foreground: oklch(0.88 0.07 163);
+  --physics: oklch(0.66 0.18 277);
+  --physics-soft: oklch(0.25 0.06 277);
+  --physics-foreground: oklch(0.88 0.08 277);
+  --whatsapp: oklch(0.627 0.194 149.214);
+  --whatsapp-foreground: oklch(0.99 0.003 150);
 }
 
 @layer base {
@@ -149,8 +187,38 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
   }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility bg-grid-scientific {
+  background-image:
+    radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--foreground) 8%, transparent) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+@utility shadow-card-soft {
+  box-shadow:
+    0 1px 2px color-mix(in oklab, var(--foreground) 4%, transparent),
+    0 12px 32px -12px color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+
+@utility shadow-cta {
+  box-shadow: 0 10px 26px -8px color-mix(in oklab, var(--primary) 45%, transparent);
 }
