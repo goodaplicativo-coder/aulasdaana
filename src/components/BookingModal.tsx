@@ -21,9 +21,9 @@ import type { BookedClass } from "@/lib/bookings-storage";
 
 interface BookingModalProps {
   teacher: Teacher | null;
-  initialDateIso?: string;
-  initialTimeSlot?: string;
-  initialAudience?: string;
+  initialDateIso?: string | undefined;
+  initialTimeSlot?: string | undefined;
+  initialAudience?: string | undefined;
   onClose: () => void;
   onConfirmBooking: (booking: BookedClass) => void;
 }
