@@ -112,7 +112,7 @@ export function TopBarAndNavbar({
             </SheetTrigger>
             <SheetContent side="right" className="w-72">
               <SheetHeader>
-                <SheetTitle className="text-left font-display">{BRAND_NAME}</SheetTitle>
+                <SheetTitle className="text-left font-display">{brandName}</SheetTitle>
               </SheetHeader>
               <div className="mt-6 flex flex-col gap-2">
                 <Button variant="ghost" className="justify-start" onClick={() => scrollTo("como-agendar")}>
