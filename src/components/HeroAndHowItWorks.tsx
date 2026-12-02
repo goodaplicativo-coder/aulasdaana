@@ -33,6 +33,10 @@ export function HeroAndHowItWorks({ onOpenGuidance, onScrollToSchedule }: HeroAn
               Agende sua aula gratuita de Exatas.
             </h1>
 
+            <p className="mt-4 max-w-xl text-lg font-semibold leading-relaxed text-foreground sm:text-xl">
+              Do dever de casa ao ENEM: o futuro do seu filho começa aqui.
+            </p>
+
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               Domine <span className="font-semibold text-math-foreground">Matemática</span>,{" "}
               <span className="font-semibold text-chemistry-foreground">Química</span> e{" "}
