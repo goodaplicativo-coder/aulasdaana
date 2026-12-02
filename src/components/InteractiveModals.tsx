@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowRight, Calendar, CheckCircle2, Clock, Sparkles } from "lucide-react";
+import { ArrowRight, Calendar, CheckCircle2, Clock, MessageCircle, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -17,6 +17,7 @@ import {
   SUBJECTS,
   SUBJECT_STYLES,
   TEACHER,
+  WHATSAPP_NUMBER,
   getNext7Days,
   type StudentLevel,
   type Subject,
@@ -82,10 +83,22 @@ export function GuidanceModal({ open, onOpenChange }: GuidanceModalProps) {
               <CheckCircle2 className="h-7 w-7" />
             </div>
             <p className="text-sm text-muted-foreground">
-              Recebemos seu pedido, <strong>{name}</strong>! Nossa coordenação entrará em contato pelo
-              WhatsApp <strong>{whatsapp}</strong> sobre <strong>{subject}</strong>.
+              Seu pedido foi registrado, <strong>{name}</strong>! Para avisar a coordenação sobre seu
+              interesse em <strong>{subject}</strong>, envie os dados pelo WhatsApp.
             </p>
-            <Button onClick={() => resetAndClose(false)} className="w-full rounded-xl font-semibold">
+            <Button asChild className="w-full rounded-xl font-semibold">
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                  `Olá! Solicito uma orientação pedagógica gratuita. Nome: ${name.trim()}. Matéria: ${subject}. Meu WhatsApp: ${whatsapp.trim()}.`
+                )}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <MessageCircle className="mr-2 h-4 w-4" />
+                Enviar pedido para a coordenação
+              </a>
+            </Button>
+            <Button onClick={() => resetAndClose(false)} variant="outline" className="w-full rounded-xl font-semibold">
               Fechar
             </Button>
           </div>
