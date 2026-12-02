@@ -47,7 +47,6 @@ export function SchedulingAndDiagnostic({
               </span>
             </button>
 
-   </button>
           </div>
         </div>
       </section>
