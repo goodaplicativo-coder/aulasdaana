@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { CheckCircle2, GraduationCap, LoaderCircle, LogOut, Mail, Save } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -73,7 +73,7 @@ function AdminPage() {
     setDraft((current) => ({ ...current, teacher: { ...current.teacher, [field]: value } }));
   };
 
-  const sendLink = async (event: React.FormEvent<HTMLFormElement>) => {
+  const sendLink = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSending(true);
     setError("");
