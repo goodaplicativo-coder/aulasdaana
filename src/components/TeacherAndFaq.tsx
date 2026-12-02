@@ -60,7 +60,7 @@ export function TeacherAndFaq({ onBook, teacherName, teacherCredentials, teacher
                 <GraduationCap className="h-5 w-5" />
               </span>
               <div>
-                <h3 className="font-display text-lg font-bold text-foreground">{TEACHER.name}</h3>
+                <h3 className="font-display text-lg font-bold text-foreground">{teacherName}</h3>
                 <p className="mt-0.5 text-sm font-medium text-muted-foreground">
                   {teacherCredentials}
                 </p>
