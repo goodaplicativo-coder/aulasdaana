@@ -252,7 +252,7 @@ export function getNext7Days(baseDate: Date = new Date()): DayOption[] {
 }
 
 export function buildWhatsAppUrl(message: string): string {
-  return `https://web.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
 export function buildGoogleCalendarUrl(params: {
