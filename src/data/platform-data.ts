@@ -1,4 +1,4 @@
-import profAnaImg from "@/assets/teachers/prof-ana.jpg";
+import profAnaImg from "@/assets/teachers/anna.jpg21.png";
 
 export const BRAND_NAME = "Aulas da Ana";
 export const WHATSAPP_NUMBER = "5511999990000";
