@@ -91,7 +91,7 @@ export function FooterAndWhatsApp({
             <ul className="mt-4 space-y-2.5 text-sm text-primary-foreground/75">
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-primary" />
-                <a href={buildWhatsAppUrl("Olá! Gostaria de falar com a Professora Ana.")} target="_blank" rel="noreferrer" className="hover:text-primary-foreground">(12) 98120-7619 (WhatsApp)</a>
+                <a href={buildWhatsAppUrl("Olá! Gostaria de falar com a Professora Ana.")} target="_blank" rel="noreferrer" className="hover:text-primary-foreground">(12) 99645-3289 (WhatsApp)</a>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-primary" />
