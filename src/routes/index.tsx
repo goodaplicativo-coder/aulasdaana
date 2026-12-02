@@ -104,7 +104,6 @@ function Index() {
 
       <main>
         <HeroAndHowItWorks
-          onOpenGuidance={() => setGuidanceOpen(true)}
           onScrollToSchedule={() => scrollToSection("como-agendar")}
         />
 
