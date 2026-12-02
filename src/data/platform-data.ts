@@ -1,9 +1,4 @@
-import profRafaelImg from "@/assets/teachers/prof-rafael.jpg";
-import profCamilaImg from "@/assets/teachers/prof-camila.jpg";
-import profHenriqueImg from "@/assets/teachers/prof-henrique.jpg";
-import profBeatrizImg from "@/assets/teachers/prof-beatriz.jpg";
-import profLucasImg from "@/assets/teachers/prof-lucas.jpg";
-import profMarianaImg from "@/assets/teachers/prof-mariana.jpg";
+import profAnaImg from "@/assets/teachers/prof-ana.jpg";
 
 export const BRAND_NAME = "Aulas da Ana";
 export const WHATSAPP_NUMBER = "5511999990000";
@@ -17,10 +12,19 @@ export type StudentLevel =
   | "ENEM e Vestibulares"
   | "Cálculo e Ensino Superior";
 
+export const SUBJECTS: Subject[] = ["Matemática", "Química", "Física"];
+
+export const STUDENT_LEVELS: StudentLevel[] = [
+  "Ensino Fundamental",
+  "Ensino Médio",
+  "ENEM e Vestibulares",
+  "Cálculo e Ensino Superior",
+];
+
 export interface Teacher {
   id: string;
   name: string;
-  subject: Subject;
+  subjects: Subject[];
   credentials: string;
   bio: string;
   photo: string;
@@ -28,6 +32,29 @@ export interface Teacher {
   levels: StudentLevel[];
   timeSlots: string[];
 }
+
+export const TEACHER: Teacher = {
+  id: "ana",
+  name: "Professora Ana",
+  subjects: ["Matemática", "Química", "Física"],
+  credentials: "Licenciada em Matemática pela USP e Mestre em Ensino de Ciências",
+  bio: "Dou as três matérias na mesma lousa porque elas se explicam: a base de Matemática destrava a Química e a Física. Cada aula começa pelo que você já sabe, termina com os exercícios resolvidos passo a passo e com o PDF da lousa salvo.",
+  photo: profAnaImg,
+  tags: ["Matemática", "Química", "Física", "ENEM e Fuvest", "Reforço Escolar"],
+  levels: ["Ensino Fundamental", "Ensino Médio", "ENEM e Vestibulares", "Cálculo e Ensino Superior"],
+  timeSlots: ["08:00", "09:30", "11:00", "13:30", "15:00", "17:00", "18:30", "20:00"],
+};
+
+export const LEVEL_PLANS: Record<StudentLevel, string> = {
+  "Ensino Fundamental":
+    "Recuperação da base com listas progressivas e acompanhamento semanal do conteúdo da escola.",
+  "Ensino Médio":
+    "Acompanhamento do conteúdo da escola com resolução de provas e exercícios de cada bimestre.",
+  "ENEM e Vestibulares":
+    "Cronograma de revisão com simulados e resolução de questões por tema, priorizando o que mais cai.",
+  "Cálculo e Ensino Superior":
+    "Resolução das listas universitárias com foco em Cálculo I e II e nos fundamentos por trás das fórmulas.",
+};
 
 export const SUBJECT_STYLES: Record<
   Subject,
@@ -52,75 +79,6 @@ export const SUBJECT_STYLES: Record<
     activeTab: "bg-physics text-primary-foreground shadow-sm",
   },
 };
-
-export const TEACHERS: Teacher[] = [
-  {
-    id: "rafael-mendes",
-    name: "Prof. Rafael Mendes",
-    subject: "Matemática",
-    credentials: "Licenciado e Mestre em Matemática pela USP",
-    bio: "Especialista em transformar álgebra, funções e geometria em raciocínio visual claro para provas e vestibulares.",
-    photo: profRafaelImg,
-    tags: ["Matemática", "Álgebra e Geometria", "ENEM e Fuvest"],
-    levels: ["Ensino Médio", "ENEM e Vestibulares"],
-    timeSlots: ["09:00", "11:00", "14:30", "17:00", "19:30"],
-  },
-  {
-    id: "camila-nogueira",
-    name: "Profa. Camila Nogueira",
-    subject: "Matemática",
-    credentials: "Bacharel em Matemática Aplicada pela UNICAMP",
-    bio: "Didática paciente para reforço escolar do Fundamental ao Cálculo I, com foco em construir autonomia na resolução.",
-    photo: profCamilaImg,
-    tags: ["Matemática", "Reforço Escolar", "Cálculo e Funções"],
-    levels: ["Ensino Fundamental", "Ensino Médio", "Cálculo e Ensino Superior"],
-    timeSlots: ["08:30", "10:30", "15:00", "18:00", "20:00"],
-  },
-  {
-    id: "henrique-vasconcelos",
-    name: "Prof. Henrique Vasconcelos",
-    subject: "Química",
-    credentials: "Engenheiro Químico pela UFRJ",
-    bio: "Foco em estequiometria, físico-química e resolução de questões contextualizadas de alto nível para Medicina e ENEM.",
-    photo: profHenriqueImg,
-    tags: ["Química", "Físico-Química", "Estequiometria"],
-    levels: ["Ensino Médio", "ENEM e Vestibulares", "Cálculo e Ensino Superior"],
-    timeSlots: ["09:30", "13:30", "16:00", "18:30", "20:00"],
-  },
-  {
-    id: "beatriz-almeida",
-    name: "Profa. Beatriz Almeida",
-    subject: "Química",
-    credentials: "Mestre em Química Orgânica pela UNESP",
-    bio: "Ensina ligações, reações orgânicas e química geral com mapas visuais na lousa digital para fixação sem decoreba.",
-    photo: profBeatrizImg,
-    tags: ["Química", "Química Orgânica", "ENEM e Fuvest"],
-    levels: ["Ensino Fundamental", "Ensino Médio", "ENEM e Vestibulares"],
-    timeSlots: ["10:00", "14:00", "16:30", "19:00"],
-  },
-  {
-    id: "lucas-ferreira",
-    name: "Prof. Lucas Ferreira",
-    subject: "Física",
-    credentials: "Mestre em Física Teórica pela USP",
-    bio: "Descomplica mecânica, eletromagnetismo e termodinâmica conectando cada fórmula a situações reais do dia a dia.",
-    photo: profLucasImg,
-    tags: ["Física", "Física Mecânica", "ENEM e Fuvest"],
-    levels: ["Ensino Médio", "ENEM e Vestibulares", "Cálculo e Ensino Superior"],
-    timeSlots: ["09:00", "14:00", "17:30", "19:30", "21:00"],
-  },
-  {
-    id: "mariana-costa",
-    name: "Profa. Mariana Costa",
-    subject: "Física",
-    credentials: "Doutoranda em Física pela UFMG",
-    bio: "Acompanhamento próximo para superar o bloqueio com gráficos, cinemática e ondulatória no Fundamental e Médio.",
-    photo: profMarianaImg,
-    tags: ["Física", "Cinemática e Óptica", "Reforço Escolar"],
-    levels: ["Ensino Fundamental", "Ensino Médio", "ENEM e Vestibulares"],
-    timeSlots: ["08:30", "11:00", "15:30", "18:00"],
-  },
-];
 
 export interface DiagnosticQuestion {
   id: number;
@@ -165,17 +123,17 @@ export const FAQ_ITEMS = [
   {
     question: "Quanto tempo dura a aula experimental gratuita?",
     answer:
-      "A aula experimental tem duração completa de 1 hora (60 minutos). É tempo suficiente para o professor avaliar sua base, resolver exercícios reais na sua dificuldade e montar um plano de estudos.",
+      "A aula experimental tem duração completa de 1 hora (60 minutos). É tempo suficiente para a professora avaliar sua base, resolver exercícios reais na sua dificuldade e montar um plano de estudos.",
   },
   {
     question: "Como funciona a lousa digital para cálculos, gráficos e fórmulas?",
     answer:
-      "Durante a videochamada, o professor usa mesa digitalizadora em uma lousa interativa compartilhada em tempo real. Você acompanha cada passo dos cálculos, fórmulas e desenhos, e recebe o PDF da lousa ao final.",
+      "Durante a videochamada, a professora usa mesa digitalizadora em uma lousa interativa compartilhada em tempo real. Você acompanha cada passo dos cálculos, fórmulas e desenhos, e recebe o PDF da lousa ao final.",
   },
   {
     question: "Preciso pagar algo ou cadastrar cartão para agendar a aula gratuita?",
     answer:
-      "Não. A aula experimental é 100% gratuita, sem cartão de crédito e sem compromisso. Você só contrata um pacote se gostar da metodologia e do professor.",
+      "Não. A aula experimental é 100% gratuita, sem cartão de crédito e sem compromisso. Você só contrata um pacote se gostar da metodologia da professora.",
   },
   {
     question: "Posso remarcar ou cancelar minha aula se surgir um imprevisto?",
@@ -203,7 +161,7 @@ export const PLANS = [
     discount: "10% OFF",
     pricePerLesson: "R$ 89",
     features: [
-      "Professor exclusivo da matéria escolhida",
+      "A mesma professora da matéria escolhida em todas as aulas",
       "Lousa digital interativa + PDF das aulas",
       "Remarcação flexível com 6h de antecedência",
     ],
@@ -266,18 +224,6 @@ export function getNext7Days(baseDate: Date = new Date()): DayOption[] {
     });
   }
   return days;
-}
-
-export function matchRecommendedTeacher(subject: Subject, level: StudentLevel): Teacher {
-  const subjectTeachers = TEACHERS.filter((t) => t.subject === subject);
-  const exact = subjectTeachers.find((t) => t.levels.includes(level));
-  return exact ?? subjectTeachers[0] ?? TEACHERS[0]!;
-}
-
-export function findTeacherForSlot(subject: Subject, timeSlot: string): Teacher {
-  const subjectTeachers = TEACHERS.filter((t) => t.subject === subject);
-  const withSlot = subjectTeachers.find((t) => t.timeSlots.includes(timeSlot));
-  return withSlot ?? subjectTeachers[0] ?? TEACHERS[0]!;
 }
 
 export function buildWhatsAppUrl(message: string): string {

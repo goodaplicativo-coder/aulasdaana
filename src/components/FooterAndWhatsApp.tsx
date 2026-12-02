@@ -53,7 +53,7 @@ export function FooterAndWhatsApp({
             </div>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-primary-foreground/75">
               Aulas particulares e reforço escolar 100% online em Matemática, Química e Física, com
-              lousa digital interativa e professores especialistas.
+              lousa digital interativa e uma professora acompanhando você do início ao fim.
             </p>
           </div>
 

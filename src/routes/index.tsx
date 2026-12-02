@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { TopBarAndNavbar } from "@/components/TopBarAndNavbar";
 import { HeroAndHowItWorks } from "@/components/HeroAndHowItWorks";
 import { SchedulingAndDiagnostic } from "@/components/SchedulingAndDiagnostic";
-import { TeachersAndFaq } from "@/components/TeachersAndFaq";
+import { TeacherAndFaq } from "@/components/TeacherAndFaq";
 import { BookingModal } from "@/components/BookingModal";
 import {
   FirstSlotModal,
@@ -19,7 +19,7 @@ import {
 import { FooterAndWhatsApp } from "@/components/FooterAndWhatsApp";
 import {
   BRAND_NAME,
-  TEACHERS,
+  TEACHER,
   type Subject,
   type Teacher,
 } from "@/data/platform-data";
@@ -37,7 +37,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Agende sua aula experimental gratuita de 1 hora em Matemática, Química ou Física com professores especialistas e lousa digital interativa.",
+          "Agende sua aula experimental gratuita de 1 hora em Matemática, Química ou Física com uma professora especialista e lousa digital interativa.",
       },
       {
         property: "og:title",
@@ -46,7 +46,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Aulas particulares e reforço escolar 100% online de Matemática, Química e Física com professores exclusivos.",
+          "Aulas particulares e reforço escolar 100% online de Matemática, Química e Física com uma única professora acompanhando você.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -57,6 +57,7 @@ export const Route = createFileRoute("/")({
 
 interface ActiveBookingState {
   teacher: Teacher;
+  subject?: Subject;
   dateIso?: string;
   timeSlot?: string;
   audience?: string;
@@ -81,10 +82,7 @@ function Index() {
   };
 
   const handleScheduleForSubject = (subject: Subject) => {
-    const teacher = TEACHERS.find((t) => t.subject === subject) ?? TEACHERS[0];
-    if (teacher) {
-      setActiveBooking({ teacher });
-    }
+    setActiveBooking({ teacher: TEACHER, subject });
   };
 
   const handleConfirmBooking = (booking: BookedClass) => {
@@ -113,15 +111,13 @@ function Index() {
         />
 
         <SchedulingAndDiagnostic
-          onPickTeacher={() => scrollToSection("professores")}
+          onOpenProfile={() => scrollToSection("professora")}
           onOpenFirstSlot={() => setFirstSlotOpen(true)}
           onOpenQuiz={() => setQuizOpen(true)}
           onOpenDiagnostic={() => setDiagnosticOpen(true)}
         />
 
-        <TeachersAndFaq
-          onSelectTeacher={(teacher) => setActiveBooking({ teacher })}
-        />
+        <TeacherAndFaq onBook={(teacher) => setActiveBooking({ teacher })} />
       </main>
 
       <FooterAndWhatsApp
@@ -133,6 +129,7 @@ function Index() {
 
       <BookingModal
         teacher={activeBooking?.teacher ?? null}
+        initialSubject={activeBooking?.subject}
         initialDateIso={activeBooking?.dateIso}
         initialTimeSlot={activeBooking?.timeSlot}
         initialAudience={activeBooking?.audience}
@@ -145,15 +142,17 @@ function Index() {
       <FirstSlotModal
         open={firstSlotOpen}
         onOpenChange={setFirstSlotOpen}
-        onProceedBooking={(teacher, dateIso, timeSlot) =>
-          setActiveBooking({ teacher, dateIso, timeSlot })
+        onProceedBooking={(teacher, subject, dateIso, timeSlot) =>
+          setActiveBooking({ teacher, subject, dateIso, timeSlot })
         }
       />
 
       <TeacherQuizModal
         open={quizOpen}
         onOpenChange={setQuizOpen}
-        onBookRecommended={(teacher, audience) => setActiveBooking({ teacher, audience })}
+        onBookRecommended={(teacher, subject, audience) =>
+          setActiveBooking({ teacher, subject, audience })
+        }
       />
 
       <DiagnosticModal
@@ -165,7 +164,7 @@ function Index() {
       <PlansModal
         open={plansOpen}
         onOpenChange={setPlansOpen}
-        onStartFreeTrial={() => scrollToSection("professores")}
+        onStartFreeTrial={() => scrollToSection("professora")}
       />
 
       <PortalModal
@@ -173,7 +172,7 @@ function Index() {
         onOpenChange={setPortalOpen}
         bookings={bookings}
         onCancelBooking={handleCancelBooking}
-        onScheduleNew={() => scrollToSection("professores")}
+        onScheduleNew={() => scrollToSection("professora")}
       />
     </div>
   );

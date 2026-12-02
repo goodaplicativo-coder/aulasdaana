@@ -15,12 +15,14 @@ import {
   SUBJECT_STYLES,
   buildGoogleCalendarUrl,
   getNext7Days,
+  type Subject,
   type Teacher,
 } from "@/data/platform-data";
 import type { BookedClass } from "@/lib/bookings-storage";
 
 interface BookingModalProps {
   teacher: Teacher | null;
+  initialSubject?: Subject | undefined;
   initialDateIso?: string | undefined;
   initialTimeSlot?: string | undefined;
   initialAudience?: string | undefined;
@@ -32,6 +34,7 @@ const AUDIENCE_OPTIONS = ["Para mim", "Para meu filho ou filha", "Outra pessoa"]
 
 export function BookingModal({
   teacher,
+  initialSubject,
   initialDateIso,
   initialTimeSlot,
   initialAudience,
@@ -40,6 +43,7 @@ export function BookingModal({
 }: BookingModalProps) {
   const days = useMemo(() => getNext7Days(), []);
   const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [subject, setSubject] = useState<Subject>(initialSubject ?? "Matemática");
   const [selectedDateIso, setSelectedDateIso] = useState(days[0]?.iso ?? "");
   const [selectedTime, setSelectedTime] = useState("");
   const [audience, setAudience] = useState("Para mim");
@@ -63,12 +67,13 @@ export function BookingModal({
     setWhatsapp("");
     setErrorMsg("");
     setConfirmedBooking(null);
+    setSubject(initialSubject ?? "Matemática");
     setStep(initialDateIso && initialTimeSlot ? 2 : 1);
-  }, [teacher, initialDateIso, initialTimeSlot, initialAudience, days]);
+  }, [teacher, initialSubject, initialDateIso, initialTimeSlot, initialAudience, days]);
 
   if (!teacher) return null;
 
-  const style = SUBJECT_STYLES[teacher.subject];
+  const style = SUBJECT_STYLES[subject];
   const selectedDay = days.find((d) => d.iso === selectedDateIso) ?? days[0];
 
   const handleFinish = (e: React.FormEvent) => {
@@ -91,12 +96,12 @@ export function BookingModal({
     }
 
     setErrorMsg("");
-    const roomCode = `${teacher.subject.slice(0, 3).toLowerCase()}-${Math.random().toString(36).slice(2, 6)}-${Math.random().toString(36).slice(2, 5)}`;
+    const roomCode = `${subject.slice(0, 3).toLowerCase()}-${Math.random().toString(36).slice(2, 6)}-${Math.random().toString(36).slice(2, 5)}`;
     const booking: BookedClass = {
       id: `bk-${Date.now()}`,
       teacherId: teacher.id,
       teacherName: teacher.name,
-      subject: teacher.subject,
+      subject,
       dateIso: selectedDateIso,
       dateLabel: selectedDay?.fullLabel ?? selectedDateIso,
       timeSlot: selectedTime,
@@ -127,7 +132,7 @@ export function BookingModal({
             />
             <div className="text-left">
               <span className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold ${style.badge}`}>
-                {teacher.subject}
+                {subject}
               </span>
               <DialogTitle className="mt-1 font-display text-lg font-bold">
                 {teacher.name}
@@ -147,6 +152,26 @@ export function BookingModal({
 
         {step === 1 && (
           <div className="space-y-5 pt-2">
+            <div>
+              <Label className="text-sm font-semibold">Matéria da aula</Label>
+              <div className="mt-2.5 grid grid-cols-3 gap-2">
+                {teacher.subjects.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => setSubject(item)}
+                    className={`rounded-xl border py-2.5 text-xs font-semibold transition-all ${
+                      subject === item
+                        ? SUBJECT_STYLES[item].activeTab
+                        : "border-border bg-background text-muted-foreground hover:border-primary/40"
+                    }`}
+                  >
+                    {item}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             <div>
               <Label className="text-sm font-semibold">Escolha o dia (próximos 7 dias)</Label>
               <div className="mt-2.5 grid grid-cols-4 gap-2 sm:grid-cols-7">
@@ -210,7 +235,7 @@ export function BookingModal({
           <form onSubmit={handleFinish} className="space-y-4 pt-2">
             <div className="flex items-center justify-between rounded-xl border border-border bg-muted/60 px-3.5 py-2.5 text-sm">
               <span className="font-medium text-foreground">
-                {selectedDay?.fullLabel} às <strong>{selectedTime}</strong>
+                {subject} · {selectedDay?.fullLabel} às <strong>{selectedTime}</strong>
               </span>
               <button
                 type="button"

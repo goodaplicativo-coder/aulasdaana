@@ -86,14 +86,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Aulas particulares e reforço escolar 100% online de Matemática, Química e Física com professores especialistas e lousa digital interativa.",
+          "Aulas particulares e reforço escolar 100% online de Matemática, Química e Física com uma professora especialista e lousa digital interativa.",
       },
       { name: "author", content: "Aulas da Ana" },
       { property: "og:title", content: "Aulas da Ana — Aulas Particulares de Matemática, Química e Física" },
       {
         property: "og:description",
         content:
-          "Agende sua aula experimental gratuita de Matemática, Química ou Física com professores especialistas.",
+          "Agende sua aula experimental gratuita de Matemática, Química ou Física com uma única professora.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

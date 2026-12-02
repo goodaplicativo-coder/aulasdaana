@@ -12,24 +12,17 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
+  LEVEL_PLANS,
+  STUDENT_LEVELS,
+  SUBJECTS,
   SUBJECT_STYLES,
-  findTeacherForSlot,
+  TEACHER,
   getNext7Days,
-  matchRecommendedTeacher,
   type StudentLevel,
   type Subject,
   type Teacher,
 } from "@/data/platform-data";
 import { saveGuidanceRequest } from "@/lib/bookings-storage";
-
-const SUBJECTS: Subject[] = ["Matemática", "Química", "Física"];
-const LEVELS: StudentLevel[] = [
-  "Ensino Fundamental",
-  "Ensino Médio",
-  "ENEM e Vestibulares",
-  "Cálculo e Ensino Superior",
-];
-const QUICK_SLOTS = ["09:00", "11:00", "14:30", "17:00", "19:30"];
 
 interface GuidanceModalProps {
   open: boolean;
@@ -158,19 +151,19 @@ export function GuidanceModal({ open, onOpenChange }: GuidanceModalProps) {
 interface FirstSlotModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onProceedBooking: (teacher: Teacher, dateIso: string, timeSlot: string) => void;
+  onProceedBooking: (
+    teacher: Teacher,
+    subject: Subject,
+    dateIso: string,
+    timeSlot: string,
+  ) => void;
 }
 
 export function FirstSlotModal({ open, onOpenChange, onProceedBooking }: FirstSlotModalProps) {
   const days = useMemo(() => getNext7Days(), []);
   const [subject, setSubject] = useState<Subject>("Matemática");
   const [dateIso, setDateIso] = useState(days[0]?.iso ?? "");
-  const [timeSlot, setTimeSlot] = useState(QUICK_SLOTS[0] ?? "09:00");
-
-  const assignedTeacher = useMemo(
-    () => findTeacherForSlot(subject, timeSlot),
-    [subject, timeSlot],
-  );
+  const [timeSlot, setTimeSlot] = useState(TEACHER.timeSlots[0] ?? "09:00");
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -178,7 +171,7 @@ export function FirstSlotModal({ open, onOpenChange, onProceedBooking }: FirstSl
         <DialogHeader>
           <DialogTitle className="font-display text-xl">Primeiro horário livre</DialogTitle>
           <DialogDescription>
-            Escolha matéria, dia e horário. Atribuímos automaticamente um especialista disponível.
+            Escolha matéria, dia e horário. A {TEACHER.name} confirma a disponibilidade na hora.
           </DialogDescription>
         </DialogHeader>
 
@@ -227,7 +220,7 @@ export function FirstSlotModal({ open, onOpenChange, onProceedBooking }: FirstSl
           <div>
             <Label>Horário</Label>
             <div className="mt-1.5 grid grid-cols-3 gap-2 sm:grid-cols-5">
-              {QUICK_SLOTS.map((slot) => (
+              {TEACHER.timeSlots.map((slot) => (
                 <button
                   key={slot}
                   type="button"
@@ -247,14 +240,14 @@ export function FirstSlotModal({ open, onOpenChange, onProceedBooking }: FirstSl
 
           <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/50 p-3">
             <img
-              src={assignedTeacher.photo}
-              alt={assignedTeacher.name}
+              src={TEACHER.photo}
+              alt={TEACHER.name}
               className="h-11 w-11 rounded-xl object-cover object-top"
             />
             <div className="min-w-0 text-xs">
-              <p className="font-semibold text-foreground">Professor disponível atribuído:</p>
+              <p className="font-semibold text-foreground">Sua professora:</p>
               <p className="truncate text-muted-foreground">
-                {assignedTeacher.name} · {assignedTeacher.credentials}
+                {TEACHER.name} · {TEACHER.credentials}
               </p>
             </div>
           </div>
@@ -263,7 +256,7 @@ export function FirstSlotModal({ open, onOpenChange, onProceedBooking }: FirstSl
             type="button"
             onClick={() => {
               onOpenChange(false);
-              onProceedBooking(assignedTeacher, dateIso, timeSlot);
+              onProceedBooking(TEACHER, subject, dateIso, timeSlot);
             }}
             className="h-11 w-full rounded-xl font-semibold shadow-cta"
           >
@@ -279,7 +272,7 @@ export function FirstSlotModal({ open, onOpenChange, onProceedBooking }: FirstSl
 interface TeacherQuizModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onBookRecommended: (teacher: Teacher, audience: string) => void;
+  onBookRecommended: (teacher: Teacher, subject: Subject, audience: string) => void;
 }
 
 export function TeacherQuizModal({
@@ -292,8 +285,6 @@ export function TeacherQuizModal({
   const [level, setLevel] = useState<StudentLevel>("ENEM e Vestibulares");
   const [audience, setAudience] = useState("Para mim");
 
-  const recommended = useMemo(() => matchRecommendedTeacher(subject, level), [subject, level]);
-
   const handleOpenChange = (next: boolean) => {
     if (!next) setStep(1);
     onOpenChange(next);
@@ -303,9 +294,9 @@ export function TeacherQuizModal({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="rounded-2xl sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="font-display text-xl">Me indique um Professor</DialogTitle>
+          <DialogTitle className="font-display text-xl">Monte seu plano de estudo</DialogTitle>
           <DialogDescription>
-            {step <= 3 ? `Etapa ${step} de 3` : "Encontramos o especialista ideal para você!"}
+            {step <= 3 ? `Etapa ${step} de 3` : "Encontramos o plano ideal para você!"}
           </DialogDescription>
         </DialogHeader>
 
@@ -332,7 +323,7 @@ export function TeacherQuizModal({
         {step === 2 && (
           <div className="space-y-3 pt-1">
             <p className="text-sm font-semibold text-foreground">2. Qual é o seu nível/objetivo?</p>
-            {LEVELS.map((item) => (
+            {STUDENT_LEVELS.map((item) => (
               <button
                 key={item}
                 type="button"
@@ -380,22 +371,24 @@ export function TeacherQuizModal({
             <div className="rounded-2xl border border-primary/25 bg-math-soft/40 p-4">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">
                 <Sparkles className="h-3.5 w-3.5" />
-                Professor mais indicado para {subject} · {level}
+                Plano indicado para {subject} · {level}
               </div>
               <div className="mt-3 flex items-center gap-3.5">
                 <img
-                  src={recommended.photo}
-                  alt={recommended.name}
+                  src={TEACHER.photo}
+                  alt={TEACHER.name}
                   className="h-16 w-16 rounded-2xl object-cover object-top"
                 />
                 <div>
                   <h3 className="font-display text-lg font-bold text-foreground">
-                    {recommended.name}
+                    {TEACHER.name}
                   </h3>
-                  <p className="text-xs text-muted-foreground">{recommended.credentials}</p>
+                  <p className="text-xs text-muted-foreground">{TEACHER.credentials}</p>
                 </div>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{recommended.bio}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                {LEVEL_PLANS[level]}
+              </p>
             </div>
 
             <div className="flex gap-2">
@@ -406,12 +399,12 @@ export function TeacherQuizModal({
                 type="button"
                 onClick={() => {
                   handleOpenChange(false);
-                  onBookRecommended(recommended, audience);
+                  onBookRecommended(TEACHER, subject, audience);
                 }}
                 className="h-11 flex-1 rounded-xl font-semibold shadow-cta"
               >
                 <Calendar className="mr-2 h-4 w-4" />
-                Agendar com {recommended.name.split(" ")[1]}
+                Agendar aula gratuita
               </Button>
             </div>
           </div>

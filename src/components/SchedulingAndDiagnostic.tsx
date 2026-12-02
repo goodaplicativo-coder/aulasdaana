@@ -2,14 +2,14 @@ import { ArrowRight, CalendarClock, ClipboardCheck, Compass, UserCheck } from "l
 import { Button } from "@/components/ui/button";
 
 interface SchedulingAndDiagnosticProps {
-  onPickTeacher: () => void;
+  onOpenProfile: () => void;
   onOpenFirstSlot: () => void;
   onOpenQuiz: () => void;
   onOpenDiagnostic: () => void;
 }
 
 export function SchedulingAndDiagnostic({
-  onPickTeacher,
+  onOpenProfile,
   onOpenFirstSlot,
   onOpenQuiz,
   onOpenDiagnostic,
@@ -30,7 +30,7 @@ export function SchedulingAndDiagnostic({
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             <button
               type="button"
-              onClick={onPickTeacher}
+              onClick={onOpenProfile}
               className="group flex flex-col justify-between rounded-2xl border border-border bg-background p-6 text-left shadow-card-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-math/50"
             >
               <div>
@@ -38,15 +38,15 @@ export function SchedulingAndDiagnostic({
                   <UserCheck className="h-5 w-5" />
                 </span>
                 <h3 className="mt-4 font-display text-lg font-bold text-foreground">
-                  Eu escolho meu Professor
+                  Conhecer a professora
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  Veja o perfil, a formação acadêmica e as especialidades dos professores abaixo e
-                  escolha com quem deseja estudar.
+                  Veja a formação, as três matérias e a didática da professora que vai acompanhar
+                  você do diagnóstico ao dia da prova.
                 </p>
               </div>
               <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-                Ver professores
+                Ver o perfil
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </span>
             </button>
@@ -64,8 +64,8 @@ export function SchedulingAndDiagnostic({
                   Primeiro horário livre
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  Informe a matéria, o dia e o horário que funcionam para você e atribuímos
-                  automaticamente um especialista disponível.
+                  Informe a matéria, o dia e o horário que funcionam para você e a professora
+                  confirma a disponibilidade na hora.
                 </p>
               </div>
               <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-chemistry-foreground">
@@ -84,11 +84,11 @@ export function SchedulingAndDiagnostic({
                   <Compass className="h-5 w-5" />
                 </span>
                 <h3 className="mt-4 font-display text-lg font-bold text-foreground">
-                  Me indique um Professor
+                  Monte seu plano de estudo
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  Responda 3 perguntas rápidas sobre matéria, objetivo e perfil do aluno para
-                  receber a indicação ideal.
+                  Responda 3 perguntas rápidas sobre matéria, objetivo e para quem é a aula para
+                  receber o plano de estudos indicado.
                 </p>
               </div>
               <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-physics-foreground">

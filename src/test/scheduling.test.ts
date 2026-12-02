@@ -1,18 +1,31 @@
 import { describe, expect, it } from "vitest";
 import {
   DIAGNOSTIC_QUESTIONS,
-  TEACHERS,
-  findTeacherForSlot,
+  LEVEL_PLANS,
+  STUDENT_LEVELS,
+  SUBJECTS,
+  TEACHER,
   getNext7Days,
-  matchRecommendedTeacher,
 } from "@/data/platform-data";
 
-describe("Aulas da Ana scheduling & diagnostic rules", () => {
-  it("provides 6 specialist teachers: 2 per subject", () => {
-    expect(TEACHERS).toHaveLength(6);
-    expect(TEACHERS.filter((t) => t.subject === "Matemática")).toHaveLength(2);
-    expect(TEACHERS.filter((t) => t.subject === "Química")).toHaveLength(2);
-    expect(TEACHERS.filter((t) => t.subject === "Física")).toHaveLength(2);
+describe("Aulas da Ana: uma única professora para as três matérias", () => {
+  it("shows one teacher named Professora Ana teaching Matemática, Química and Física", () => {
+    expect(TEACHER.name).toBe("Professora Ana");
+    expect(TEACHER.subjects).toEqual(["Matemática", "Química", "Física"]);
+    expect(TEACHER.subjects).toHaveLength(SUBJECTS.length);
+  });
+
+  it("covers every student level and gives each one a study plan", () => {
+    expect(TEACHER.levels).toEqual(STUDENT_LEVELS);
+    STUDENT_LEVELS.forEach((level) => {
+      expect(LEVEL_PLANS[level].length).toBeGreaterThan(20);
+    });
+  });
+
+  it("offers both morning and evening slots for the booking modal", () => {
+    expect(TEACHER.timeSlots).toContain("08:00");
+    expect(TEACHER.timeSlots).toContain("20:00");
+    expect(TEACHER.timeSlots.length).toBeGreaterThanOrEqual(6);
   });
 
   it("generates the next 7 upcoming days from a base date", () => {
@@ -20,18 +33,6 @@ describe("Aulas da Ana scheduling & diagnostic rules", () => {
     expect(days).toHaveLength(7);
     expect(days[0]?.iso).toBe("2026-12-02");
     expect(days[6]?.iso).toBe("2026-12-08");
-  });
-
-  it("recommends a teacher matching both subject and student level", () => {
-    const teacher = matchRecommendedTeacher("Matemática", "Cálculo e Ensino Superior");
-    expect(teacher.subject).toBe("Matemática");
-    expect(teacher.levels).toContain("Cálculo e Ensino Superior");
-  });
-
-  it("assigns an available teacher for the requested subject and slot", () => {
-    const teacher = findTeacherForSlot("Física", "17:30");
-    expect(teacher.subject).toBe("Física");
-    expect(teacher.timeSlots).toContain("17:30");
   });
 
   it("includes 3 diagnostic questions covering Matemática, Química and Física", () => {

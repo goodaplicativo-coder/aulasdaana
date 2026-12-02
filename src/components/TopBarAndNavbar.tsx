@@ -82,7 +82,7 @@ export function TopBarAndNavbar({
           <button type="button" onClick={onOpenDiagnostic} className="transition-colors hover:text-foreground">
             Diagnóstico de Exatas
           </button>
-          <button type="button" onClick={() => scrollTo("professores")} className="transition-colors hover:text-foreground">
+          <button type="button" onClick={() => scrollTo("professora")} className="transition-colors hover:text-foreground">
             Quem Somos
           </button>
           <button type="button" onClick={onOpenGuidance} className="transition-colors hover:text-foreground">
@@ -134,7 +134,7 @@ export function TopBarAndNavbar({
                 >
                   Diagnóstico de Exatas
                 </Button>
-                <Button variant="ghost" className="justify-start" onClick={() => scrollTo("professores")}>
+                <Button variant="ghost" className="justify-start" onClick={() => scrollTo("professora")}>
                   Quem Somos
                 </Button>
                 <Button

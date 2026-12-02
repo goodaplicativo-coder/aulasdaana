@@ -10,16 +10,16 @@ interface HeroAndHowItWorksProps {
 const HERO_CHECKS = [
   "100% online com lousa digital",
   "Sem compromisso",
-  "Professor exclusivo",
+  "Professora dedicada",
   "Foco na sua dificuldade",
 ];
 
 const HOW_IT_WORKS_STEPS = [
   {
     step: "1",
-    title: "Escolha a matéria e o professor",
+    title: "Escolha a matéria e o foco",
     description:
-      "Filtre entre Matemática, Química ou Física, conheça a formação de cada especialista ou deixe nosso quiz indicar o perfil ideal.",
+      "Veja o perfil da professora, escolha entre Matemática, Química ou Física e deixe nosso quiz montar o plano ideal para o seu nível.",
   },
   {
     step: "2",
@@ -56,9 +56,8 @@ export function HeroAndHowItWorks({ onOpenGuidance, onScrollToSchedule }: HeroAn
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               Domine <span className="font-semibold text-math-foreground">Matemática</span>,{" "}
               <span className="font-semibold text-chemistry-foreground">Química</span> e{" "}
-              <span className="font-semibold text-physics-foreground">Física</span> com professores
-              especialistas das melhores universidades, em aulas particulares 100% personalizadas para
-              o seu ritmo.
+              <span className="font-semibold text-physics-foreground">Física</span> com uma única
+              professora especialista, em aulas particulares 100% personalizadas para o seu ritmo.
             </p>
 
             <ul className="mt-7 grid gap-3 sm:grid-cols-2">
