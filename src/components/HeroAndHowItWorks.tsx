@@ -8,7 +8,7 @@ interface HeroAndHowItWorksProps {
 }
 
 const HERO_CHECKS = [
-  "100% online com lousa digital",
+  "100% Focado em seu Resultado",
   "Sem compromisso",
   "Professora dedicada",
   "Foco na sua dificuldade",
