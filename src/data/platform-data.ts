@@ -141,16 +141,6 @@ export const FAQ_ITEMS = [
     answer:
       "Sim! Você pode remarcar ou cancelar gratuitamente com até 6 horas de antecedência pelo WhatsApp ou pelo Portal do Aluno.",
   },
-  {
-    question: "Vou receber lembretes e o link da sala antes da aula?",
-    answer:
-      "Com certeza. Enviamos confirmação imediata por e-mail e WhatsApp com o link da sala (Google Meet + Lousa Interativa), além de lembretes 24h e 30 minutos antes do início.",
-  },
-  {
-    question: "Posso agendar a aula gratuita para meu filho ou filha?",
-    answer:
-      "Sim! Muitos pais agendam conosco para reforço escolar ou preparação para vestibulares. No formulário de agendamento, basta selecionar 'Para meu filho ou filha' e acompanhar o feedback pedagógico após a aula.",
-  },
 ];
 
 export interface PlanModalityOption {
