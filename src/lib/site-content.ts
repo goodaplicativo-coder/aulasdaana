@@ -59,20 +59,29 @@ export function clearAdminSession() {
   if (typeof window !== "undefined") window.localStorage.removeItem(SESSION_KEY);
 }
 
-export async function requestAdminMagicLink(email: string) {
+export async function signInAdmin(email: string, password: string) {
   if (!hasSupabaseConfig()) throw new Error("Falta configurar a conexão do Supabase no aplicativo.");
-  const redirectTo = "https://aulasdaana.lovable.app/admin";
-  const response = await fetch(
-    `${SUPABASE_URL}/auth/v1/otp?redirect_to=${encodeURIComponent(redirectTo)}`,
-    {
-      method: "POST",
-      headers: headers(),
-      body: JSON.stringify({ email, create_user: false }),
-    },
-  );
-  if (!response.ok) {
-    const data = (await response.json().catch(() => ({}))) as { msg?: string; message?: string };
-    throw new Error(data.msg || data.message || "Não foi possível enviar o link de acesso.");
+  const response = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+    method: "POST",
+    headers: headers(),
+    body: JSON.stringify({ email, password }),
+  });
+  const data = (await response.json().catch(() => ({}))) as {
+    access_token?: string;
+    refresh_token?: string;
+    msg?: string;
+    message?: string;
+    error_description?: string;
+  };
+  if (!response.ok || !data.access_token) {
+    throw new Error(data.msg || data.message || data.error_description || "E-mail ou senha incorretos.");
+  }
+  return { access_token: data.access_token, refresh_token: data.refresh_token };
+}
+
+export function saveAdminSession(session: { access_token: string; refresh_token?: string }) {
+  if (typeof window !== "undefined") {
+    window.localStorage.setItem(SESSION_KEY, JSON.stringify(session));
   }
 }
 
