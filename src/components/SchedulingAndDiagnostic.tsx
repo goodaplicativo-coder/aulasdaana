@@ -1,16 +1,14 @@
-import { ArrowRight, CalendarClock, ClipboardCheck, Compass, UserCheck } from "lucide-react";
+import { ArrowRight, ClipboardCheck, Compass, UserCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface SchedulingAndDiagnosticProps {
   onOpenProfile: () => void;
-  onOpenFirstSlot: () => void;
   onOpenQuiz: () => void;
   onOpenDiagnostic: () => void;
 }
 
 export function SchedulingAndDiagnostic({
   onOpenProfile,
-  onOpenFirstSlot,
   onOpenQuiz,
   onOpenDiagnostic,
 }: SchedulingAndDiagnosticProps) {
@@ -27,7 +25,7 @@ export function SchedulingAndDiagnostic({
             </p>
           </div>
 
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
             <button
               type="button"
               onClick={onOpenProfile}
@@ -47,29 +45,6 @@ export function SchedulingAndDiagnostic({
               </div>
               <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
                 Ver o perfil
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={onOpenFirstSlot}
-              className="group flex flex-col justify-between rounded-2xl border border-border bg-background p-6 text-left shadow-card-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-chemistry/50"
-            >
-              <div>
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-chemistry-soft text-chemistry-foreground">
-                  <CalendarClock className="h-5 w-5" />
-                </span>
-                <h3 className="mt-4 font-display text-lg font-bold text-foreground">
-                  Primeiro horário livre
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  Informe a matéria, o dia e o horário que funcionam para você e a professora
-                  confirma a disponibilidade na hora.
-                </p>
-              </div>
-              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-chemistry-foreground">
-                Escolher dia e hora
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </span>
             </button>
