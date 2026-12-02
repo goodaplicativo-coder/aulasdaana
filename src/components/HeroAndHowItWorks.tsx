@@ -14,26 +14,6 @@ const HERO_CHECKS = [
   "Foco na sua dificuldade",
 ];
 
-const HOW_IT_WORKS_STEPS = [
-  {
-    step: "1",
-    title: "Escolha a matéria e o foco",
-    description:
-      "Veja o perfil da professora, escolha entre Matemática, Química ou Física e deixe nosso quiz montar o plano ideal para o seu nível.",
-  },
-  {
-    step: "2",
-    title: "Agende seu horário",
-    description:
-      "Selecione o melhor dia e horário nos próximos 7 dias e informe o assunto que deseja revisar — sem precisar cadastrar cartão.",
-  },
-  {
-    step: "3",
-    title: "Participe da aula online interativa",
-    description:
-      "Receba o link do Google Meet com lousa digital em tempo real, tire suas dúvidas ao vivo e saia com um plano claro de evolução.",
-  },
-];
 
 export function HeroAndHowItWorks({ onOpenGuidance, onScrollToSchedule }: HeroAndHowItWorksProps) {
   return (
@@ -125,33 +105,6 @@ export function HeroAndHowItWorks({ onOpenGuidance, onScrollToSchedule }: HeroAn
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-16">
-        <div className="max-w-2xl">
-          <h2 className="font-display text-2xl font-bold text-foreground sm:text-3xl">
-            Como funciona
-          </h2>
-          <p className="mt-2 text-muted-foreground">
-            Do agendamento à sua primeira aula com lousa digital em três passos simples.
-          </p>
-        </div>
-
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {HOW_IT_WORKS_STEPS.map((item) => (
-            <div
-              key={item.step}
-              className="rounded-2xl border border-border bg-card p-6 shadow-card-soft transition-transform duration-200 hover:-translate-y-0.5"
-            >
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-foreground">
-                {item.step}
-              </span>
-              <h3 className="mt-4 font-display text-lg font-bold text-foreground">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {item.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
     </>
   );
 }
