@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowRight, GraduationCap, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { BRAND_NAME, PROMO_BAR_TEXT } from "@/data/platform-data";
+
 
 interface TopBarAndNavbarProps {
   bookingsCount: number;
@@ -10,6 +10,8 @@ interface TopBarAndNavbarProps {
   onOpenDiagnostic: () => void;
   onOpenPortal: () => void;
   onOpenGuidance: () => void;
+  brandName: string;
+  promoBarText: string;
 }
 
 export function TopBarAndNavbar({
@@ -18,6 +20,8 @@ export function TopBarAndNavbar({
   onOpenDiagnostic,
   onOpenPortal,
   onOpenGuidance,
+  brandName,
+  promoBarText,
 }: TopBarAndNavbarProps) {
   const [showPromo, setShowPromo] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -33,7 +37,7 @@ export function TopBarAndNavbar({
         <div className="bg-foreground text-primary-foreground">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 text-xs sm:px-6 sm:text-sm">
             <div className="flex flex-1 flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
-              <span className="font-medium">{PROMO_BAR_TEXT}</span>
+              <span className="font-medium">{promoBarText}</span>
               <button
                 type="button"
                 onClick={onOpenPlans}
@@ -68,7 +72,7 @@ export function TopBarAndNavbar({
             <GraduationCap className="h-5 w-5" />
           </span>
           <span className="font-display text-lg font-bold tracking-tight sm:text-xl">
-            {BRAND_NAME}
+            {brandName}
           </span>
         </a>
 
