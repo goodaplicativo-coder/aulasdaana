@@ -7,12 +7,14 @@ interface FooterAndWhatsAppProps {
   onOpenDiagnostic: () => void;
   onOpenGuidance: () => void;
   onOpenPortal: () => void;
+  brandName: string;
+  whatsappNumber: string;
 }
 
 const WHATSAPP_OPTIONS = [
   {
     label: "Dúvidas sobre aulas de Matemática",
-    message: `Olá! Gostaria de tirar dúvidas sobre aulas particulares de Matemática na ${BRAND_NAME}.`,
+    message: `Olá! Gostaria de tirar dúvidas sobre aulas particulares de Matemática na ${brandName}.`,
   },
   {
     label: "Dúvidas sobre Química ou Física",
@@ -33,6 +35,8 @@ export function FooterAndWhatsApp({
   onOpenDiagnostic,
   onOpenGuidance,
   onOpenPortal,
+  brandName,
+  whatsappNumber,
 }: FooterAndWhatsAppProps) {
   const [whatsOpen, setWhatsOpen] = useState(false);
 
@@ -91,7 +95,7 @@ export function FooterAndWhatsApp({
             <ul className="mt-4 space-y-2.5 text-sm text-primary-foreground/75">
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-primary" />
-                <a href={buildWhatsAppUrl("Olá! Gostaria de falar com a Professora Ana.")} target="_blank" rel="noreferrer" className="hover:text-primary-foreground">(12) 99645-3289 (WhatsApp)</a>
+                <a href={buildWhatsAppUrl("Olá! Gostaria de falar com a Professora Ana.", whatsappNumber)} target="_blank" rel="noreferrer" className="hover:text-primary-foreground">(12) 99645-3289 (WhatsApp)</a>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-primary" />
@@ -140,7 +144,7 @@ export function FooterAndWhatsApp({
               {WHATSAPP_OPTIONS.map((item) => (
                 <a
                   key={item.label}
-                  href={buildWhatsAppUrl(item.message)}
+                  href={buildWhatsAppUrl(item.message, whatsappNumber)}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center justify-between gap-2 rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-whatsapp/50 hover:bg-chemistry-soft/50"
