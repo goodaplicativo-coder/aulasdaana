@@ -8,7 +8,6 @@ import { TeacherAndFaq } from "@/components/TeacherAndFaq";
 import { BookingModal } from "@/components/BookingModal";
 import {
   GuidanceModal,
-  TeacherQuizModal,
 } from "@/components/InteractiveModals";
 import {
   DiagnosticModal,
@@ -70,7 +69,6 @@ function Index() {
   const [siteContent, setSiteContent] = useState<SiteContent | null>(null);
   const [activeBooking, setActiveBooking] = useState<ActiveBookingState | null>(null);
   const [guidanceOpen, setGuidanceOpen] = useState(false);
-  const [quizOpen, setQuizOpen] = useState(false);
   const [diagnosticOpen, setDiagnosticOpen] = useState(false);
   const [plansOpen, setPlansOpen] = useState(false);
   const [portalOpen, setPortalOpen] = useState(false);
@@ -116,7 +114,6 @@ function Index() {
 
         <SchedulingAndDiagnostic
           onOpenProfile={() => scrollToSection("professora")}
-          onOpenQuiz={() => setQuizOpen(true)}
           onOpenDiagnostic={() => setDiagnosticOpen(true)}
         />
 
@@ -148,14 +145,6 @@ function Index() {
       />
 
       <GuidanceModal open={guidanceOpen} onOpenChange={setGuidanceOpen} />
-
-      <TeacherQuizModal
-        open={quizOpen}
-        onOpenChange={setQuizOpen}
-        onBookRecommended={(teacher, subject, audience) =>
-          setActiveBooking({ teacher, subject, audience })
-        }
-      />
 
       <DiagnosticModal
         open={diagnosticOpen}
