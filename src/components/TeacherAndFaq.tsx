@@ -18,9 +18,6 @@ interface TeacherAndFaqProps {
 }
 
 export function TeacherAndFaq({ onBook }: TeacherAndFaqProps) {
-  const firstSlot = TEACHER.timeSlots[0] ?? "09:00";
-  const lastSlot = TEACHER.timeSlots[TEACHER.timeSlots.length - 1] ?? "19:00";
-
   return (
     <>
       <section id="professora" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
@@ -89,10 +86,6 @@ export function TeacherAndFaq({ onBook }: TeacherAndFaqProps) {
                 </span>
               ))}
             </div>
-
-            <p className="mt-5 text-xs font-medium text-muted-foreground">
-              Aulas ao vivo de {firstSlot} às {lastSlot}, nos próximos 7 dias.
-            </p>
 
             <div className="mt-auto pt-6">
               <Button
