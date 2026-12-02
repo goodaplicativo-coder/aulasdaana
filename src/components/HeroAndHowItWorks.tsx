@@ -85,9 +85,9 @@ export function HeroAndHowItWorks({ onOpenGuidance, onScrollToSchedule }: HeroAn
                 mapear as dificuldades em <strong>reforço escolar, ENEM, vestibulares ou ensino superior</strong>.
               </p>
 
-              <a href="tel:+5512981207619" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline" aria-label="Ligar para (12) 98120-7619">
+              <a href="tel:+5512996453289" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline" aria-label="Ligar para (12) 99645-3289">
                 <PhoneCall className="h-4 w-4" />
-                (12) 98120-7619
+                (12) 99645-3289
               </a>
 
               <div className="mt-5 flex flex-wrap gap-2">
