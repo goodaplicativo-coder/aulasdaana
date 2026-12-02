@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
-import { CheckCircle2, GraduationCap, LoaderCircle, LogOut, Mail, Save } from "lucide-react";
+import { CheckCircle2, GraduationCap, LoaderCircle, LogOut, LockKeyhole, Save } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,7 +9,8 @@ import {
   hasSupabaseConfig,
   loadSiteContent,
   readAdminSession,
-  requestAdminMagicLink,
+  saveAdminSession,
+  signInAdmin,
   saveSiteContent,
   type SiteContent,
 } from "@/lib/site-content";
@@ -32,6 +33,7 @@ const DEFAULT_CONTENT: SiteContent = {
 
 function AdminPage() {
   const [email, setEmail] = useState("cardestudantil@gmail.com");
+  const [password, setPassword] = useState("");
   const [token, setToken] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
   const [draft, setDraft] = useState<SiteContent>(DEFAULT_CONTENT);
@@ -73,15 +75,23 @@ function AdminPage() {
     setDraft((current) => ({ ...current, teacher: { ...current.teacher, [field]: value } }));
   };
 
-  const sendLink = async (event: FormEvent<HTMLFormElement>) => {
+  const signIn = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSending(true);
     setError("");
     try {
-      await requestAdminMagicLink(email.trim());
-      toast.success("Link de acesso enviado. Confira seu e-mail.");
+      const session = await signInAdmin(email.trim(), password);
+      const user = await getAdminUser(session.access_token);
+      saveAdminSession(session);
+      const content = await loadSiteContent();
+      setToken(session.access_token);
+      setUserId(user.id);
+      if (content) setDraft(content);
+      setPassword("");
+      toast.success("Acesso administrativo confirmado.");
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Falha ao enviar o link.");
+      clearAdminSession();
+      setError(cause instanceof Error ? cause.message : "Não foi possível entrar.");
     } finally {
       setSending(false);
     }
@@ -123,12 +133,15 @@ function AdminPage() {
         {!token ? (
           <section className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
             <h2 className="text-xl font-bold">Acesso do administrador</h2>
-            <p className="mt-2 text-sm text-muted-foreground">Informe seu e-mail. Enviaremos um link seguro para abrir o painel, sem precisar criar uma senha.</p>
-            <form onSubmit={sendLink} className="mt-6 space-y-4">
+            <p className="mt-2 text-sm text-muted-foreground">Entre com o e-mail administrativo e sua senha.</p>
+            <form onSubmit={signIn} className="mt-6 space-y-4">
               <label className="block text-sm font-medium">E-mail administrativo
                 <input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} className="mt-2 h-11 w-full rounded-lg border border-input bg-background px-3" />
               </label>
-              <Button type="submit" disabled={sending} className="w-full">{sending ? <LoaderCircle className="mr-2 h-4 w-4 animate-spin" /> : <Mail className="mr-2 h-4 w-4" />}Enviar link de acesso</Button>
+              <label className="block text-sm font-medium">Senha
+                <input type="password" required autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} className="mt-2 h-11 w-full rounded-lg border border-input bg-background px-3" />
+              </label>
+              <Button type="submit" disabled={sending} className="w-full">{sending ? <LoaderCircle className="mr-2 h-4 w-4 animate-spin" /> : <LockKeyhole className="mr-2 h-4 w-4" />}Entrar</Button>
             </form>
             {error && <p role="alert" className="mt-4 rounded-lg bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
           </section>
