@@ -61,7 +61,7 @@ export function clearAdminSession() {
 
 export async function requestAdminMagicLink(email: string) {
   if (!hasSupabaseConfig()) throw new Error("Falta configurar a conexão do Supabase no aplicativo.");
-  const redirectTo = `${window.location.origin}/admin`;
+  const redirectTo = "https://aulasdaana.lovable.app/admin";
   const response = await fetch(
     `${SUPABASE_URL}/auth/v1/otp?redirect_to=${encodeURIComponent(redirectTo)}`,
     {
