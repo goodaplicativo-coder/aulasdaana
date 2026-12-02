@@ -127,11 +127,6 @@ export const FAQ_ITEMS = [
       "A aula experimental tem duração completa de 1 hora (60 minutos). É tempo suficiente para a professora avaliar sua base, resolver exercícios reais na sua dificuldade e montar um plano de estudos.",
   },
   {
-    question: "Como funciona a lousa digital para cálculos, gráficos e fórmulas?",
-    answer:
-      "Durante a videochamada, a professora usa mesa digitalizadora em uma lousa interativa compartilhada em tempo real. Você acompanha cada passo dos cálculos, fórmulas e desenhos, e recebe o PDF da lousa ao final.",
-  },
-  {
     question: "Preciso pagar algo ou cadastrar cartão para agendar a aula gratuita?",
     answer:
       "Não. A aula experimental é 100% gratuita, sem cartão de crédito e sem compromisso. Você só contrata um pacote se gostar da metodologia da professora.",
