@@ -18,10 +18,13 @@ import {
 import { FooterAndWhatsApp } from "@/components/FooterAndWhatsApp";
 import {
   BRAND_NAME,
+  PROMO_BAR_TEXT,
+  WHATSAPP_NUMBER,
   TEACHER,
   type Subject,
   type Teacher,
 } from "@/data/platform-data";
+import { loadSiteContent, type SiteContent } from "@/lib/site-content";
 import {
   loadBookings,
   removeBooking,
@@ -64,6 +67,7 @@ interface ActiveBookingState {
 
 function Index() {
   const [bookings, setBookings] = useState<BookedClass[]>([]);
+  const [siteContent, setSiteContent] = useState<SiteContent | null>(null);
   const [activeBooking, setActiveBooking] = useState<ActiveBookingState | null>(null);
   const [guidanceOpen, setGuidanceOpen] = useState(false);
   const [quizOpen, setQuizOpen] = useState(false);
@@ -73,6 +77,7 @@ function Index() {
 
   useEffect(() => {
     setBookings(loadBookings());
+    loadSiteContent().then(setSiteContent).catch((error) => console.error("Falha ao carregar conteúdo do site:", error));
   }, []);
 
   const scrollToSection = (id: string) => {
@@ -100,6 +105,8 @@ function Index() {
         onOpenDiagnostic={() => setDiagnosticOpen(true)}
         onOpenPortal={() => setPortalOpen(true)}
         onOpenGuidance={() => setGuidanceOpen(true)}
+        brandName={siteContent?.brandName ?? BRAND_NAME}
+        promoBarText={siteContent?.promoBarText ?? PROMO_BAR_TEXT}
       />
 
       <main>
@@ -113,7 +120,12 @@ function Index() {
           onOpenDiagnostic={() => setDiagnosticOpen(true)}
         />
 
-        <TeacherAndFaq onBook={(teacher) => setActiveBooking({ teacher })} />
+        <TeacherAndFaq
+          onBook={(teacher) => setActiveBooking({ teacher })}
+          teacherName={siteContent?.teacher.name ?? TEACHER.name}
+          teacherCredentials={siteContent?.teacher.credentials ?? TEACHER.credentials}
+          teacherBio={siteContent?.teacher.bio ?? TEACHER.bio}
+        />
       </main>
 
       <FooterAndWhatsApp
@@ -121,6 +133,8 @@ function Index() {
         onOpenDiagnostic={() => setDiagnosticOpen(true)}
         onOpenGuidance={() => setGuidanceOpen(true)}
         onOpenPortal={() => setPortalOpen(true)}
+        brandName={siteContent?.brandName ?? BRAND_NAME}
+        whatsappNumber={siteContent?.whatsappNumber ?? WHATSAPP_NUMBER}
       />
 
       <BookingModal
