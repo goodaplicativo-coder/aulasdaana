@@ -15,9 +15,12 @@ import {
 
 interface TeacherAndFaqProps {
   onBook: (teacher: Teacher) => void;
+  teacherName: string;
+  teacherCredentials: string;
+  teacherBio: string;
 }
 
-export function TeacherAndFaq({ onBook }: TeacherAndFaqProps) {
+export function TeacherAndFaq({ onBook, teacherName, teacherCredentials, teacherBio }: TeacherAndFaqProps) {
   return (
     <>
       <section id="professora" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
@@ -25,7 +28,7 @@ export function TeacherAndFaq({ onBook }: TeacherAndFaqProps) {
           <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-card-soft lg:col-span-5">
             <img
               src={TEACHER.photo}
-              alt={TEACHER.name}
+              alt={teacherName}
               className="h-full min-h-[320px] w-full object-cover object-top"
             />
             <div className="absolute inset-x-0 bottom-0 flex flex-wrap gap-1.5 bg-gradient-to-t from-foreground/80 to-transparent p-4 pt-12">
@@ -59,12 +62,12 @@ export function TeacherAndFaq({ onBook }: TeacherAndFaqProps) {
               <div>
                 <h3 className="font-display text-lg font-bold text-foreground">{TEACHER.name}</h3>
                 <p className="mt-0.5 text-sm font-medium text-muted-foreground">
-                  {TEACHER.credentials}
+                  {teacherCredentials}
                 </p>
               </div>
             </div>
 
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{TEACHER.bio}</p>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{teacherBio}</p>
 
             <ul className="mt-5 grid gap-2 sm:grid-cols-2">
               {TEACHER.levels.map((level) => (
