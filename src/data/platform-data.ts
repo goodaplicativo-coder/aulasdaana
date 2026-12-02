@@ -6,6 +6,7 @@ export const PROMO_BAR_TEXT =
   "Garanta pacotes de aulas para o ENEM e Vestibulares 2027 com até 23% de desconto";
 
 export type Subject = "Matemática" | "Química" | "Física";
+export type PlanModality = "Online" | "Presencial" | "Residencial";
 export type StudentLevel =
   | "Ensino Fundamental"
   | "Ensino Médio"
@@ -152,17 +153,56 @@ export const FAQ_ITEMS = [
   },
 ];
 
-export const PLANS = [
+export interface PlanModalityOption {
+  id: PlanModality;
+  label: string;
+  description: string;
+  highlightFeature: string;
+}
+
+export const PLAN_MODALITIES: PlanModalityOption[] = [
+  {
+    id: "Online",
+    label: "Online",
+    description: "Videochamada ao vivo com lousa digital interativa e PDF da aula.",
+    highlightFeature: "Lousa digital interativa + PDF das aulas",
+  },
+  {
+    id: "Presencial",
+    label: "Presencial",
+    description: "Aulas presenciais no espaço de estudos da Professora Ana.",
+    highlightFeature: "Atendimento presencial com material impresso de apoio",
+  },
+  {
+    id: "Residencial",
+    label: "Residencial",
+    description: "A Professora Ana vai até a sua casa no horário combinado.",
+    highlightFeature: "Aula na sua residência com acompanhamento individual",
+  },
+];
+
+export interface PlanItem {
+  id: string;
+  name: string;
+  badge: string;
+  lessons: string;
+  discount: string;
+  prices: Record<PlanModality, string>;
+  highlighted?: boolean;
+  features: string[];
+}
+
+export const PLANS: PlanItem[] = [
   {
     id: "reforco",
     name: "Reforço Essencial",
     badge: "Ideal para rotina escolar",
     lessons: "4 aulas/mês (1h cada)",
     discount: "10% OFF",
-    pricePerLesson: "R$ 89",
+    prices: { Online: "R$ 89", Presencial: "R$ 105", Residencial: "R$ 125" },
     features: [
-      "A mesma professora da matéria escolhida em todas as aulas",
-      "Lousa digital interativa + PDF das aulas",
+      "A mesma professora em todas as aulas",
+      "Resolução passo a passo das suas dúvidas",
       "Remarcação flexível com 6h de antecedência",
     ],
   },
@@ -172,7 +212,7 @@ export const PLANS = [
     badge: "Mais escolhido",
     lessons: "12 aulas (3 meses)",
     discount: "23% OFF",
-    pricePerLesson: "R$ 76",
+    prices: { Online: "R$ 76", Presencial: "R$ 92", Residencial: "R$ 110" },
     highlighted: true,
     features: [
       "Combine Matemática, Química e Física no mesmo pacote",
@@ -186,9 +226,9 @@ export const PLANS = [
     badge: "Foco em resultado rápido",
     lessons: "8 aulas/mês (1h cada)",
     discount: "16% OFF",
-    pricePerLesson: "R$ 82",
+    prices: { Online: "R$ 82", Presencial: "R$ 98", Residencial: "R$ 118" },
     features: [
-      "2 encontros semanais ao vivo",
+      "2 encontros semanais individuais",
       "Resolução das suas listas e provas anteriores",
       "Suporte para dúvidas pontuais entre aulas",
     ],

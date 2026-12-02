@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   DIAGNOSTIC_QUESTIONS,
   LEVEL_PLANS,
+  PLAN_MODALITIES,
+  PLANS,
   STUDENT_LEVELS,
   SUBJECTS,
   TEACHER,
@@ -42,5 +44,15 @@ describe("Aulas da Ana: uma única professora para as três matérias", () => {
       "Química",
       "Física",
     ]);
+  });
+
+  it("offers Online, Presencial and Residencial options on every plan", () => {
+    expect(PLAN_MODALITIES.map((m) => m.id)).toEqual(["Online", "Presencial", "Residencial"]);
+    expect(PLANS.length).toBeGreaterThanOrEqual(3);
+    PLANS.forEach((plan) => {
+      expect(plan.prices.Online).toMatch(/^R\$ \d+/);
+      expect(plan.prices.Presencial).toMatch(/^R\$ \d+/);
+      expect(plan.prices.Residencial).toMatch(/^R\$ \d+/);
+    });
   });
 });
