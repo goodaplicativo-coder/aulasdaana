@@ -1,15 +1,13 @@
-import { ArrowRight, ClipboardCheck, Compass, UserCheck } from "lucide-react";
+import { ArrowRight, ClipboardCheck, UserCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface SchedulingAndDiagnosticProps {
   onOpenProfile: () => void;
-  onOpenQuiz: () => void;
   onOpenDiagnostic: () => void;
 }
 
 export function SchedulingAndDiagnostic({
   onOpenProfile,
-  onOpenQuiz,
   onOpenDiagnostic,
 }: SchedulingAndDiagnosticProps) {
   return (
@@ -49,28 +47,7 @@ export function SchedulingAndDiagnostic({
               </span>
             </button>
 
-            <button
-              type="button"
-              onClick={onOpenQuiz}
-              className="group flex flex-col justify-between rounded-2xl border border-border bg-background p-6 text-left shadow-card-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-physics/50"
-            >
-              <div>
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-physics-soft text-physics-foreground">
-                  <Compass className="h-5 w-5" />
-                </span>
-                <h3 className="mt-4 font-display text-lg font-bold text-foreground">
-                  Monte seu plano de estudo
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  Responda 3 perguntas rápidas sobre matéria, objetivo e para quem é a aula para
-                  receber o plano de estudos indicado.
-                </p>
-              </div>
-              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-physics-foreground">
-                Fazer quiz de 3 etapas
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </span>
-            </button>
+   </button>
           </div>
         </div>
       </section>
