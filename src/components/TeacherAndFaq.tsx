@@ -49,8 +49,7 @@ export function TeacherAndFaq({ onBook }: TeacherAndFaqProps) {
               Uma professora, as três matérias
             </h2>
             <p className="mt-2 max-w-2xl text-muted-foreground">
-              Matemática, Química e Física na mesma lousa, com quem acompanha sua evolução do
-              primeiro diagnóstico ao dia da prova.
+              **Acelera o aprendizado:** O que levaria meses em aulas separadas é destravado muito mais rápido quando as três matérias conversam entre si.
             </p>
 
             <div className="mt-6 flex items-start gap-3.5 rounded-2xl border border-border bg-muted/40 p-4">
