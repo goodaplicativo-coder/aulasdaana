@@ -14,7 +14,7 @@ interface FooterAndWhatsAppProps {
 const WHATSAPP_OPTIONS = [
   {
     label: "Dúvidas sobre aulas de Matemática",
-    message: `Olá! Gostaria de tirar dúvidas sobre aulas particulares de Matemática na ${brandName}.`,
+    message: `Olá! Gostaria de tirar dúvidas sobre aulas particulares de Matemática na ${BRAND_NAME}.`,
   },
   {
     label: "Dúvidas sobre Química ou Física",
