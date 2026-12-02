@@ -9,7 +9,7 @@ interface HeroAndHowItWorksProps {
 
 const HERO_CHECKS = [
   "100% Focado em seu Resultado",
-  "Sem compromisso",
+  "Metodologia 100% Comprovado",
   "Professora dedicada",
   "Foco na sua dificuldade",
 ];
