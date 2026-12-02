@@ -1,7 +1,7 @@
 import profAnaImg from "@/assets/teachers/anna.jpg21.png";
 
 export const BRAND_NAME = "Aulas da Ana";
-export const WHATSAPP_NUMBER = "5512981207619";
+export const WHATSAPP_NUMBER = "5512996453289";
 export const PROMO_BAR_TEXT =
   "Garanta pacotes de aulas para o ENEM e Vestibulares 2027 com até 23% de desconto";
 
