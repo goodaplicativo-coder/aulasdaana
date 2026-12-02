@@ -49,7 +49,7 @@ export function TeacherAndFaq({ onBook }: TeacherAndFaqProps) {
               Uma professora, as três matérias
             </h2>
             <p className="mt-2 max-w-2xl text-muted-foreground">
-              **Acelera o aprendizado:** O que levaria meses em aulas separadas é destravado muito mais rápido quando as três matérias conversam entre si.
+              <><strong>Acelera o aprendizado:</strong> O que levaria meses em aulas separadas é destravado muito mais rápido quando as três matérias conversam entre si.</>
             </p>
 
             <div className="mt-6 flex items-start gap-3.5 rounded-2xl border border-border bg-muted/40 p-4">
