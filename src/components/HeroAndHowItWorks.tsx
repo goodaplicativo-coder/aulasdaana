@@ -1,4 +1,5 @@
-import { CheckCircle2, Sparkles } from "lucide-react";
+import { CheckCircle2, MessageCircle, Sparkles } from "lucide-react";
+import { buildWhatsAppUrl } from "@/data/platform-data";
 import { Badge } from "@/components/ui/badge";
 
 const HERO_CHECKS = [
@@ -46,6 +47,18 @@ export function HeroAndHowItWorks() {
                 </li>
               ))}
             </ul>
+
+            <div className="mt-8 flex justify-center">
+              <a
+                href={buildWhatsAppUrl("Olá! Gostaria de agendar minha aula experimental gratuita de Exatas.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-6 py-3.5 text-base font-bold text-white shadow-md transition-colors hover:bg-[#1ebe5d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
+              >
+                <MessageCircle className="h-5 w-5" />
+                Agendar aula experimental pelo WhatsApp
+              </a>
+            </div>
 
           </div>
 
