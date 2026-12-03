@@ -182,7 +182,7 @@ export const PLANS: PlanItem[] = [
     id: "reforco",
     name: "Reforço Essencial",
     badge: "Ideal para rotina escolar",
-    lessons: "4 aulas/mês (1h cada)",
+    lessons: "10 aulas/mês (1h cada)",
     discount: "10% OFF",
     prices: { Online: "R$ 130", Presencial: "R$ 105", Residencial: "R$ 125" },
     features: [
