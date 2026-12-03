@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Calendar, CheckCircle2, ExternalLink, Trash2, XCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import {
   Dialog,
   DialogContent,
@@ -12,6 +13,7 @@ import {
   DIAGNOSTIC_QUESTIONS,
   PLANS,
   SUBJECT_STYLES,
+  type PlanItem,
   type Subject,
 } from "@/data/platform-data";
 import type { BookedClass } from "@/lib/bookings-storage";
@@ -154,10 +156,10 @@ export function DiagnosticModal({
 interface PlansModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onStartFreeTrial: () => void;
+  onSelectPlan: (plan: PlanItem) => void;
 }
 
-export function PlansModal({ open, onOpenChange, onStartFreeTrial }: PlansModalProps) {
+export function PlansModal({ open, onOpenChange, onSelectPlan }: PlansModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl sm:max-w-3xl">
@@ -166,48 +168,57 @@ export function PlansModal({ open, onOpenChange, onStartFreeTrial }: PlansModalP
             Planos &amp; Pacotes ENEM e Vestibulares 2027
           </DialogTitle>
           <DialogDescription>
-            Comece sempre pela aula experimental gratuita. Contrate um pacote apenas se aprovar.
+            Toque em um plano para escolher e agendar sua aula experimental gratuita.
           </DialogDescription>
         </DialogHeader>
 
         <div className="mt-2 grid gap-4 md:grid-cols-3">
           {PLANS.map((plan) => (
-            <div
+            <button
               key={plan.id}
-              className={`flex flex-col rounded-2xl border p-5 ${
+              type="button"
+              onClick={() => onSelectPlan(plan)}
+              aria-label={`Escolher o plano ${plan.name}`}
+              className={cn(
+                "group flex cursor-pointer flex-col rounded-2xl border p-5 text-left transition-all",
+                "hover:-translate-y-0.5 hover:shadow-card-soft focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/45",
                 plan.highlighted
                   ? "border-primary bg-math-soft/35 shadow-card-soft"
-                  : "border-border bg-card"
-              }`}
+                  : "border-border bg-card hover:border-primary/45",
+              )}
             >
-              <div className="flex items-center justify-between gap-2">
+              <span className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-primary">{plan.badge}</span>
                 <span className="rounded-full bg-chemistry-soft px-2 py-0.5 text-xs font-bold text-chemistry-foreground">
                   {plan.discount}
                 </span>
-              </div>
-              <h3 className="mt-2 font-display text-lg font-bold text-foreground">{plan.name}</h3>
-              <p className="text-xs text-muted-foreground">{plan.lessons}</p>
-              <p className="mt-4 font-display text-3xl font-extrabold text-foreground">
+              </span>
+              <span className="mt-2 block font-display text-lg font-bold text-foreground">
+                {plan.name}
+              </span>
+              <span className="block text-xs text-muted-foreground">{plan.lessons}</span>
+              <span className="mt-4 block font-display text-3xl font-extrabold text-foreground">
                 {plan.pricePerLesson}
                 <span className="text-sm font-normal text-muted-foreground"> / aula</span>
-              </p>
-              <ul className="mt-4 flex-1 space-y-2 text-xs text-muted-foreground">
+              </span>
+              <span className="mt-4 flex flex-1 flex-col gap-2 text-xs text-muted-foreground">
                 {plan.features.map((feat) => (
-                  <li key={feat} className="flex items-start gap-2">
+                  <span key={feat} className="flex items-start gap-2">
                     <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
                     <span>{feat}</span>
-                  </li>
+                  </span>
                 ))}
-              </ul>
-              <Button
-                disabled
-                variant={plan.highlighted ? "default" : "outline"}
-                className="mt-5 w-full rounded-xl font-semibold"
+              </span>
+              <span
+                className={cn(
+                  "mt-5 w-full rounded-xl font-semibold",
+                  buttonVariants({ variant: plan.highlighted ? "default" : "outline" }),
+                  "h-11 group-hover:bg-primary group-hover:text-primary-foreground",
+                )}
               >
                 Testar aula grátis
-              </Button>
-            </div>
+              </span>
+            </button>
           ))}
         </div>
       </DialogContent>
@@ -276,6 +287,11 @@ export function PortalModal({
                       {item.dateLabel} às {item.timeSlot} · {item.audience}
                     </p>
                     <p className="mt-1 text-xs text-muted-foreground">Assunto: {item.topic}</p>
+                    {item.planName && (
+                      <p className="mt-1 text-xs font-semibold text-primary">
+                        Plano: {item.planName}
+                      </p>
+                    )}
                   </div>
                   <Button
                     type="button"

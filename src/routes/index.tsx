@@ -18,6 +18,7 @@ import {
   PROMO_BAR_TEXT,
   WHATSAPP_NUMBER,
   TEACHER,
+  type PlanItem,
   type Subject,
   type Teacher,
 } from "@/data/platform-data";
@@ -68,18 +69,21 @@ function Index() {
   const [guidanceOpen, setGuidanceOpen] = useState(false);
   const [diagnosticOpen, setDiagnosticOpen] = useState(false);
   const [plansOpen, setPlansOpen] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<PlanItem | null>(null);
 
   useEffect(() => {
     setBookings(loadBookings());
     loadSiteContent().then(setSiteContent).catch((error) => console.error("Falha ao carregar conteúdo do site:", error));
   }, []);
 
-  const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
-
   const handleScheduleForSubject = (subject: Subject) => {
     setActiveBooking({ teacher: TEACHER, subject });
+  };
+
+  const handleSelectPlan = (plan: PlanItem) => {
+    setPlansOpen(false);
+    setSelectedPlan(plan);
+    setActiveBooking({ teacher: TEACHER });
   };
 
   const handleConfirmBooking = (booking: BookedClass) => {
@@ -124,6 +128,7 @@ function Index() {
         initialDateIso={activeBooking?.dateIso}
         initialTimeSlot={activeBooking?.timeSlot}
         initialAudience={activeBooking?.audience}
+        initialPlan={selectedPlan?.name}
         onClose={() => setActiveBooking(null)}
         onConfirmBooking={handleConfirmBooking}
       />
@@ -136,11 +141,7 @@ function Index() {
         onScheduleSubject={handleScheduleForSubject}
       />
 
-      <PlansModal
-        open={plansOpen}
-        onOpenChange={setPlansOpen}
-        onStartFreeTrial={() => scrollToSection("professora")}
-      />
+      <PlansModal open={plansOpen} onOpenChange={setPlansOpen} onSelectPlan={handleSelectPlan} />
 
 
     </div>
