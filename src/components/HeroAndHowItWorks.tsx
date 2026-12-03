@@ -41,7 +41,7 @@ export function HeroAndHowItWorks({ onOpenPlans }: { onOpenPlans: () => void }) 
 
             <div className="mt-8 flex justify-center">
               <a
-                href={buildWhatsAppUrl("Olá! Gostaria de agendar uma aula de Exatas.")}
+                href={buildWhatsAppUrl("Gostaria de mais Informações por favor.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-6 py-3.5 text-base font-bold text-white shadow-md transition-colors hover:bg-[#1ebe5d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
