@@ -184,7 +184,7 @@ export const PLANS: PlanItem[] = [
     badge: "Ideal para rotina escolar",
     lessons: "10 aulas/mês (1h cada)",
     discount: "10% OFF",
-    prices: { Online: "R$ 130", Presencial: "R$ 150", Residencial: "R$ 125" },
+    prices: { Online: "R$ 130", Presencial: "R$ 150", Residencial: "R$ 170" },
     features: [
       "A mesma professora em todas as aulas",
       "Resolução passo a passo das suas dúvidas",
@@ -197,7 +197,7 @@ export const PLANS: PlanItem[] = [
     badge: "Mais escolhido",
     lessons: "12 aulas (3 meses)",
     discount: "23% OFF",
-    prices: { Online: "R$ 150", Presencial: "R$ 180", Residencial: "R$ 110" },
+    prices: { Online: "R$ 150", Presencial: "R$ 180", Residencial: "R$ 200" },
     highlighted: true,
     features: [
       "Combine Matemática, Química e Física no mesmo pacote",
@@ -211,7 +211,7 @@ export const PLANS: PlanItem[] = [
     badge: "Foco em resultado rápido",
     lessons: "8 aulas/mês (1h cada)",
     discount: "16% OFF",
-    prices: { Online: "R$ 180", Presencial: "R$ 200", Residencial: "R$ 118" },
+    prices: { Online: "R$ 180", Presencial: "R$ 200", Residencial: "R$ 230" },
     features: [
       "2 encontros semanais individuais",
       "Resolução das suas listas e provas anteriores",
