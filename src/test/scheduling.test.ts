@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
   DIAGNOSTIC_QUESTIONS,
+  FAQ_ITEMS,
   LEVEL_PLANS,
   PLAN_MODALITIES,
   PLANS,
   STUDENT_LEVELS,
   SUBJECTS,
   TEACHER,
+  buildGoogleCalendarUrl,
   getNext7Days,
 } from "@/data/platform-data";
 
@@ -54,5 +56,22 @@ describe("Aulas da Ana: uma única professora para as três matérias", () => {
       expect(plan.prices.Presencial).toMatch(/^R\$ \d+/);
       expect(plan.prices.Residencial).toMatch(/^R\$ \d+/);
     });
+  });
+});
+
+describe("Aulas da Ana: sem aula experimental gratuita", () => {
+  it("has no FAQ question about a free trial lesson", () => {
+    expect(FAQ_ITEMS.some((item) => /experimental/i.test(item.question))).toBe(false);
+  });
+
+  it("titles the calendar event without the word gratuita", () => {
+    const url = buildGoogleCalendarUrl({
+      teacherName: TEACHER.name,
+      subject: "Matemática",
+      dateIso: "2026-12-10",
+      timeSlot: "18:30",
+      meetingLink: "https://meet.google.com/abc-defg-hij",
+    });
+    expect(decodeURIComponent(url)).not.toMatch(/gratuita/i);
   });
 });

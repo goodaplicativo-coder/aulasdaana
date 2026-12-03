@@ -97,7 +97,7 @@ export function TeacherAndFaq({ teacherName, teacherCredentials, teacherBio }: T
               Perguntas Frequentes
             </h2>
             <p className="mt-2 text-muted-foreground">
-              Tudo o que você precisa saber antes da sua aula experimental gratuita.
+              Tudo o que você precisa saber antes de começar suas aulas.
             </p>
           </div>
 

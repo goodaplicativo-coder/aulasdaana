@@ -35,11 +35,11 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Agende sua aula experimental gratuita de 1 hora em Matemática, Química ou Física com uma professora especialista e lousa digital interativa.",
+          "Aulas particulares e reforço escolar de Matemática, Química e Física com uma professora especialista e lousa digital interativa.",
       },
       {
         property: "og:title",
-        content: `${BRAND_NAME} — Agende sua aula gratuita de Exatas`,
+        content: `${BRAND_NAME} — Aulas particulares de Matemática, Química e Física`,
       },
       {
         property: "og:description",
@@ -78,6 +78,10 @@ function Index() {
     setActiveBooking({ teacher: TEACHER, subject });
   };
 
+  const handleOpenBooking = () => {
+    setActiveBooking({ teacher: TEACHER });
+  };
+
   const handleConfirmBooking = (booking: BookedClass) => {
     setBookings(saveBooking(booking));
   };
@@ -88,6 +92,7 @@ function Index() {
         onOpenPlans={() => setPlansOpen(true)}
         onOpenDiagnostic={() => setDiagnosticOpen(true)}
         onOpenGuidance={() => setGuidanceOpen(true)}
+        onOpenBooking={handleOpenBooking}
         brandName={siteContent?.brandName ?? BRAND_NAME}
         promoBarText={siteContent?.promoBarText ?? PROMO_BAR_TEXT}
       />
@@ -110,6 +115,7 @@ function Index() {
         onOpenPlans={() => setPlansOpen(true)}
         onOpenDiagnostic={() => setDiagnosticOpen(true)}
         onOpenGuidance={() => setGuidanceOpen(true)}
+        onOpenBooking={handleOpenBooking}
         brandName={siteContent?.brandName ?? BRAND_NAME}
         whatsappNumber={siteContent?.whatsappNumber ?? WHATSAPP_NUMBER}
       />
@@ -135,7 +141,7 @@ function Index() {
       <PlansModal
         open={plansOpen}
         onOpenChange={setPlansOpen}
-        onStartFreeTrial={() => scrollToSection("professora")}
+        onSelectPlan={handleOpenBooking}
       />
 
 

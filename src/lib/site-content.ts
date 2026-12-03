@@ -9,8 +9,8 @@ export interface SiteContent {
   };
 }
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+const SUPABASE_URL = import.meta.env["VITE_SUPABASE_URL"];
+const SUPABASE_KEY = import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
 const SESSION_KEY = "aulas-ana-admin-session";
 
 export function hasSupabaseConfig() {
@@ -42,7 +42,9 @@ export function readAdminSession(): { access_token: string; refresh_token?: stri
   const accessToken = hash.get("access_token");
   const refreshToken = hash.get("refresh_token");
   if (accessToken) {
-    const session = { access_token: accessToken, refresh_token: refreshToken ?? undefined };
+    const session: { access_token: string; refresh_token?: string } = refreshToken
+      ? { access_token: accessToken, refresh_token: refreshToken }
+      : { access_token: accessToken };
     window.localStorage.setItem(SESSION_KEY, JSON.stringify(session));
     window.history.replaceState({}, document.title, window.location.pathname + window.location.search);
     return session;
@@ -76,7 +78,9 @@ export async function signInAdmin(email: string, password: string) {
   if (!response.ok || !data.access_token) {
     throw new Error(data.msg || data.message || data.error_description || "E-mail ou senha incorretos.");
   }
-  return { access_token: data.access_token, refresh_token: data.refresh_token };
+  return data.refresh_token
+    ? { access_token: data.access_token, refresh_token: data.refresh_token }
+    : { access_token: data.access_token };
 }
 
 export function saveAdminSession(session: { access_token: string; refresh_token?: string }) {

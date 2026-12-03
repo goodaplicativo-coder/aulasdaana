@@ -6,6 +6,7 @@ interface FooterAndWhatsAppProps {
   onOpenPlans: () => void;
   onOpenDiagnostic: () => void;
   onOpenGuidance: () => void;
+  onOpenBooking: () => void;
   brandName: string;
   whatsappNumber: string;
 }
@@ -33,14 +34,11 @@ export function FooterAndWhatsApp({
   onOpenPlans,
   onOpenDiagnostic,
   onOpenGuidance,
+  onOpenBooking,
   brandName,
   whatsappNumber,
 }: FooterAndWhatsAppProps) {
   const [whatsOpen, setWhatsOpen] = useState(false);
-
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
 
   return (
     <>
@@ -64,8 +62,8 @@ export function FooterAndWhatsApp({
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-primary-foreground/75">
               <li>
-                <button type="button" onClick={() => scrollTo("como-agendar")} className="hover:text-primary-foreground">
-                  Agendar Aula Gratuita
+                <button type="button" onClick={onOpenBooking} className="hover:text-primary-foreground">
+                  Agendar Aula
                 </button>
               </li>
               <li>

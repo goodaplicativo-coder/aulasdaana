@@ -93,7 +93,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         property: "og:description",
         content:
-          "Agende sua aula experimental gratuita de Matemática, Química ou Física com uma única professora.",
+          "Aulas particulares de Matemática, Química ou Física com uma única professora.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

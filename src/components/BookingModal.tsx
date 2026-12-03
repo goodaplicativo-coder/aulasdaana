@@ -117,7 +117,7 @@ export function BookingModal({
     onConfirmBooking(booking);
     setConfirmedBooking(booking);
     setStep(3);
-    toast.success("Aula experimental gratuita confirmada!");
+    toast.success("Aula agendada com sucesso!");
   };
 
   return (
@@ -325,7 +325,7 @@ export function BookingModal({
                 Voltar
               </Button>
               <Button type="submit" className="h-11 flex-1 rounded-xl font-semibold shadow-cta">
-                Confirmar aula gratuita
+                Confirmar agendamento
               </Button>
             </div>
           </form>
@@ -339,7 +339,7 @@ export function BookingModal({
 
             <div>
               <h3 className="font-display text-xl font-bold text-foreground">
-                Aula experimental confirmada!
+                Aula confirmada!
               </h3>
               <p className="mt-1 text-sm text-muted-foreground">
                 Simulação de envio concluída para <strong>{confirmedBooking.email}</strong> e{" "}

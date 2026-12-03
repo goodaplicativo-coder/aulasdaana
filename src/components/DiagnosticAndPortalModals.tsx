@@ -156,10 +156,10 @@ export function DiagnosticModal({
 interface PlansModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onStartFreeTrial: () => void;
+  onSelectPlan: () => void;
 }
 
-export function PlansModal({ open, onOpenChange, onStartFreeTrial }: PlansModalProps) {
+export function PlansModal({ open, onOpenChange, onSelectPlan }: PlansModalProps) {
   const [modality, setModality] = useState<PlanModality>("Online");
   const activeModality =
     PLAN_MODALITIES.find((item) => item.id === modality) ?? PLAN_MODALITIES[0];
@@ -172,8 +172,8 @@ export function PlansModal({ open, onOpenChange, onStartFreeTrial }: PlansModalP
             Planos &amp; Pacotes ENEM e Vestibulares 2027
           </DialogTitle>
           <DialogDescription>
-            Escolha a modalidade (Online, Presencial ou Residencial) e comece pela aula experimental
-            gratuita.
+            Escolha a modalidade (Online, Presencial ou Residencial) e comece pelo plano que combina
+            com sua rotina.
           </DialogDescription>
         </DialogHeader>
 
@@ -250,7 +250,7 @@ export function PlansModal({ open, onOpenChange, onStartFreeTrial }: PlansModalP
               <Button
                 onClick={() => {
                   onOpenChange(false);
-                  onStartFreeTrial();
+                  onSelectPlan();
                 }}
                 variant={plan.highlighted ? "default" : "outline"}
                 className="mt-5 w-full rounded-xl font-semibold"
@@ -286,7 +286,7 @@ export function PortalModal({
         <DialogHeader>
           <DialogTitle className="font-display text-xl">Portal do Aluno</DialogTitle>
           <DialogDescription>
-            Acompanhe suas aulas experimentais agendadas e acesse o link da sala virtual.
+            Acompanhe suas aulas agendadas e acesse o link da sala virtual.
           </DialogDescription>
         </DialogHeader>
 
@@ -302,7 +302,7 @@ export function PortalModal({
               }}
               className="rounded-xl font-semibold shadow-cta"
             >
-              Agendar aula gratuita agora
+              Agendar aula agora
             </Button>
           </div>
         ) : (

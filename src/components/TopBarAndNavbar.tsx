@@ -8,6 +8,7 @@ interface TopBarAndNavbarProps {
   onOpenPlans: () => void;
   onOpenDiagnostic: () => void;
   onOpenGuidance: () => void;
+  onOpenBooking: () => void;
   brandName: string;
   promoBarText: string;
 }
@@ -16,6 +17,7 @@ export function TopBarAndNavbar({
   onOpenPlans,
   onOpenDiagnostic,
   onOpenGuidance,
+  onOpenBooking,
   brandName,
   promoBarText,
 }: TopBarAndNavbarProps) {
@@ -73,8 +75,8 @@ export function TopBarAndNavbar({
         </a>
 
         <div className="hidden items-center gap-6 text-sm font-medium text-muted-foreground lg:flex">
-          <button type="button" onClick={() => scrollTo("como-agendar")} className="transition-colors hover:text-foreground">
-            Aula Gratuita
+          <button type="button" onClick={onOpenBooking} className="transition-colors hover:text-foreground">
+            Agendar Aula
           </button>
           <button type="button" onClick={onOpenPlans} className="transition-colors hover:text-foreground">
             Planos &amp; Pacotes
@@ -102,8 +104,15 @@ export function TopBarAndNavbar({
                 <SheetTitle className="text-left font-display">{brandName}</SheetTitle>
               </SheetHeader>
               <div className="mt-6 flex flex-col gap-2">
-                <Button variant="ghost" className="justify-start" onClick={() => scrollTo("como-agendar")}>
-                  Aula Gratuita
+                <Button
+                  variant="ghost"
+                  className="justify-start"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenBooking();
+                  }}
+                >
+                  Agendar Aula
                 </Button>
                 <Button
                   variant="ghost"

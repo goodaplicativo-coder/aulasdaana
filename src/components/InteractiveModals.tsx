@@ -417,7 +417,7 @@ export function TeacherQuizModal({
                 className="h-11 flex-1 rounded-xl font-semibold shadow-cta"
               >
                 <Calendar className="mr-2 h-4 w-4" />
-                Agendar aula gratuita
+                Agendar aula
               </Button>
             </div>
           </div>

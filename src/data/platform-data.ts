@@ -122,14 +122,14 @@ export const DIAGNOSTIC_QUESTIONS: DiagnosticQuestion[] = [
 
 export const FAQ_ITEMS = [
   {
-    question: "Quanto tempo dura a aula experimental gratuita?",
+    question: "A Professora Ana dá as três matérias?",
     answer:
-      "A aula experimental tem duração completa de 1 hora (60 minutos). É tempo suficiente para a professora avaliar sua base, resolver exercícios reais na sua dificuldade e montar um plano de estudos.",
+      "Sim. Matemática, Química e Física com a mesma professora, do Ensino Fundamental ao Cálculo e Ensino Superior, no mesmo pacote.",
   },
   {
-    question: "Preciso pagar algo ou cadastrar cartão para agendar a aula gratuita?",
+    question: "Como escolho entre Online, Presencial ou Residencial?",
     answer:
-      "Não. A aula experimental é 100% gratuita, sem cartão de crédito e sem compromisso. Você só contrata um pacote se gostar da metodologia da professora.",
+      "Você escolhe a modalidade ao ver os planos: Online é por videochamada ao vivo com lousa digital interativa e PDF da aula, Presencial acontece no espaço de estudos da Professora Ana e Residencial é a aula na sua casa, no horário combinado.",
   },
   {
     question: "Posso remarcar ou cancelar minha aula se surgir um imprevisto?",
@@ -268,7 +268,7 @@ export function buildGoogleCalendarUrl(params: {
   const endHour = String((startHour + 1) % 24).padStart(2, "0");
   const start = `${year}${month}${day}T${String(startHour).padStart(2, "0")}${minStr ?? "00"}00`;
   const end = `${year}${month}${day}T${endHour}${minStr ?? "00"}00`;
-  const text = `Aula Gratuita de ${params.subject} — ${BRAND_NAME}`;
+  const text = `Aula de ${params.subject} — ${BRAND_NAME}`;
   const details = `Aula particular online com ${params.teacherName}.\nSala virtual (Google Meet + Lousa Interativa): ${params.meetingLink}`;
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(text)}&dates=${start}/${end}&details=${encodeURIComponent(details)}`;
 }
