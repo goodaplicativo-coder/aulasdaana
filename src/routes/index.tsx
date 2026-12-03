@@ -97,9 +97,7 @@ function Index() {
       />
 
       <main>
-        <HeroAndHowItWorks
-          onScrollToSchedule={() => scrollToSection("como-agendar")}
-        />
+        <HeroAndHowItWorks />
 
         <SchedulingAndDiagnostic
           onOpenProfile={() => scrollToSection("professora")}
