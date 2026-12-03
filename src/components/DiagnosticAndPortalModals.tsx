@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Calendar, CheckCircle2, ExternalLink, Trash2, XCircle } from "lucide-react";
+import { Calendar, CheckCircle2, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -16,7 +16,6 @@ import {
   type PlanModality,
   type Subject,
 } from "@/data/platform-data";
-import type { BookedClass } from "@/lib/bookings-storage";
 
 interface DiagnosticModalProps {
   open: boolean;
@@ -267,92 +266,3 @@ export function PlansModal({ open, onOpenChange }: PlansModalProps) {
   );
 }
 
-interface PortalModalProps {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  bookings: BookedClass[];
-  onCancelBooking: (id: string) => void;
-  onScheduleNew: () => void;
-}
-
-export function PortalModal({
-  open,
-  onOpenChange,
-  bookings,
-  onCancelBooking,
-  onScheduleNew,
-}: PortalModalProps) {
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl sm:max-w-lg">
-        <DialogHeader>
-          <DialogTitle className="font-display text-xl">Portal do Aluno</DialogTitle>
-          <DialogDescription>
-            Acompanhe suas aulas agendadas e acesse o link da sala virtual.
-          </DialogDescription>
-        </DialogHeader>
-
-        {bookings.length === 0 ? (
-          <div className="space-y-4 py-6 text-center">
-            <p className="text-sm text-muted-foreground">
-              Você ainda não tem aulas agendadas neste navegador.
-            </p>
-            <Button
-              onClick={() => {
-                onOpenChange(false);
-                onScheduleNew();
-              }}
-              className="rounded-xl font-semibold shadow-cta"
-            >
-              Agendar aula agora
-            </Button>
-          </div>
-        ) : (
-          <div className="space-y-3 pt-1">
-            {bookings.map((item) => (
-              <div
-                key={item.id}
-                className="rounded-2xl border border-border bg-muted/40 p-4 text-sm"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <span
-                      className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold ${SUBJECT_STYLES[item.subject].badge}`}
-                    >
-                      {item.subject}
-                    </span>
-                    <h4 className="mt-1.5 font-display font-bold text-foreground">
-                      {item.teacherName}
-                    </h4>
-                    <p className="text-xs text-muted-foreground">
-                      {item.dateLabel} às {item.timeSlot} · {item.audience}
-                    </p>
-                    <p className="mt-1 text-xs text-muted-foreground">Assunto: {item.topic}</p>
-                  </div>
-                  <Button
-                    type="button"
-                    size="icon"
-                    variant="ghost"
-                    aria-label="Cancelar agendamento"
-                    onClick={() => onCancelBooking(item.id)}
-                    className="h-8 w-8 text-muted-foreground hover:text-destructive"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
-                </div>
-                <div className="mt-3">
-                  <Button asChild size="sm" variant="outline" className="h-8 rounded-lg text-xs">
-                    <a href={item.meetingLink} target="_blank" rel="noreferrer">
-                      Acessar sala virtual (Google Meet)
-                      <ExternalLink className="ml-1.5 h-3 w-3" />
-                    </a>
-                  </Button>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </DialogContent>
-    </Dialog>
-  );
-}
