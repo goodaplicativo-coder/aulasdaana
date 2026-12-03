@@ -11,7 +11,7 @@ import {
 import {
   DiagnosticModal,
   PlansModal,
-} from "@/components/DiagnosticAndPortalModals";
+} from "@/components/DiagnosticAndPlansModals";
 import { FooterAndWhatsApp } from "@/components/FooterAndWhatsApp";
 import {
   BRAND_NAME,
