@@ -14,7 +14,6 @@ export interface BookedClass {
   email: string;
   whatsapp: string;
   meetingLink: string;
-  planName?: string;
   createdAt: string;
 }
 

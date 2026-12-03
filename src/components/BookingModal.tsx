@@ -26,7 +26,6 @@ interface BookingModalProps {
   initialDateIso?: string | undefined;
   initialTimeSlot?: string | undefined;
   initialAudience?: string | undefined;
-  initialPlan?: string | undefined;
   onClose: () => void;
   onConfirmBooking: (booking: BookedClass) => void;
 }
@@ -39,7 +38,6 @@ export function BookingModal({
   initialDateIso,
   initialTimeSlot,
   initialAudience,
-  initialPlan,
   onClose,
   onConfirmBooking,
 }: BookingModalProps) {
@@ -109,7 +107,6 @@ export function BookingModal({
       timeSlot: selectedTime,
       audience,
       topic: topic.trim() || "Revisão geral e diagnóstico",
-      ...(initialPlan ? { planName: initialPlan } : {}),
       studentName: trimmedName,
       email: trimmedEmail,
       whatsapp: whatsapp.trim(),
@@ -152,13 +149,6 @@ export function BookingModal({
           <span>/</span>
           <span className={step === 3 ? "text-primary" : ""}>3. Confirmação</span>
         </div>
-
-        {initialPlan && (
-          <div className="mt-1 flex items-center gap-2 rounded-xl border border-primary/25 bg-math-soft/60 px-3 py-2 text-xs font-semibold text-math-foreground">
-            <CheckCircle2 className="h-4 w-4 shrink-0" />
-            Plano escolhido: {initialPlan}
-          </div>
-        )}
 
         {step === 1 && (
           <div className="space-y-5 pt-2">
@@ -368,14 +358,6 @@ export function BookingModal({
                 <span className="text-muted-foreground">Assunto</span>
                 <span className="font-semibold text-foreground">{confirmedBooking.topic}</span>
               </div>
-              {confirmedBooking.planName && (
-                <div className="flex justify-between gap-2">
-                  <span className="text-muted-foreground">Plano</span>
-                  <span className="font-semibold text-foreground">
-                    {confirmedBooking.planName}
-                  </span>
-                </div>
-              )}
               <div className="mt-2 flex items-center justify-between gap-2 rounded-xl border border-primary/20 bg-card px-3 py-2">
                 <div className="flex min-w-0 items-center gap-2">
                   <Video className="h-4 w-4 shrink-0 text-primary" />

@@ -132,7 +132,11 @@ function Index() {
         onScheduleSubject={handleScheduleForSubject}
       />
 
-      <PlansModal open={plansOpen} onOpenChange={setPlansOpen} />
+      <PlansModal
+        open={plansOpen}
+        onOpenChange={setPlansOpen}
+        onStartFreeTrial={() => scrollToSection("professora")}
+      />
 
 
     </div>
