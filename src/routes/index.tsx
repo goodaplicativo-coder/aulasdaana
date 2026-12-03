@@ -93,7 +93,7 @@ function Index() {
       />
 
       <main>
-        <HeroAndHowItWorks />
+        <HeroAndHowItWorks onOpenPlans={() => setPlansOpen(true)} />
 
         <SchedulingAndDiagnostic
           onOpenDiagnostic={() => setDiagnosticOpen(true)}
