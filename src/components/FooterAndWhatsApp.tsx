@@ -6,7 +6,6 @@ interface FooterAndWhatsAppProps {
   onOpenPlans: () => void;
   onOpenDiagnostic: () => void;
   onOpenGuidance: () => void;
-  onOpenPortal: () => void;
   brandName: string;
   whatsappNumber: string;
 }
@@ -34,7 +33,6 @@ export function FooterAndWhatsApp({
   onOpenPlans,
   onOpenDiagnostic,
   onOpenGuidance,
-  onOpenPortal,
   brandName,
   whatsappNumber,
 }: FooterAndWhatsAppProps) {
@@ -78,11 +76,6 @@ export function FooterAndWhatsApp({
               <li>
                 <button type="button" onClick={onOpenDiagnostic} className="hover:text-primary-foreground">
                   Teste Diagnóstico de Exatas
-                </button>
-              </li>
-              <li>
-                <button type="button" onClick={onOpenPortal} className="hover:text-primary-foreground">
-                  Portal do Aluno
                 </button>
               </li>
             </ul>
