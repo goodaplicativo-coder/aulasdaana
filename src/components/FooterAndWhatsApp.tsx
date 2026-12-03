@@ -83,15 +83,6 @@ export function FooterAndWhatsApp({
                 <Mail className="h-4 w-4 text-primary" />
                 <span>contato@aulasdaana.com.br</span>
               </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={onOpenGuidance}
-                  className="mt-1 inline-flex items-center gap-1.5 font-semibold text-primary-foreground underline underline-offset-4 hover:opacity-85"
-                >
-                  Solicitar orientação pedagógica
-                </button>
-              </li>
             </ul>
           </div>
         </div>
