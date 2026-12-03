@@ -10,10 +10,8 @@ import {
 } from "@/components/ui/dialog";
 import {
   DIAGNOSTIC_QUESTIONS,
-  PLAN_MODALITIES,
   PLANS,
   SUBJECT_STYLES,
-  type PlanModality,
   type Subject,
 } from "@/data/platform-data";
 import type { BookedClass } from "@/lib/bookings-storage";
@@ -160,10 +158,6 @@ interface PlansModalProps {
 }
 
 export function PlansModal({ open, onOpenChange, onStartFreeTrial }: PlansModalProps) {
-  const [modality, setModality] = useState<PlanModality>("Online");
-  const activeModality =
-    PLAN_MODALITIES.find((item) => item.id === modality) ?? PLAN_MODALITIES[0];
-
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl sm:max-w-3xl">
@@ -172,45 +166,12 @@ export function PlansModal({ open, onOpenChange, onStartFreeTrial }: PlansModalP
             Planos &amp; Pacotes ENEM e Vestibulares 2027
           </DialogTitle>
           <DialogDescription>
-            Escolha a modalidade (Online, Presencial ou Residencial) e comece pela aula experimental
-            gratuita.
+            Comece sempre pela aula experimental gratuita. Contrate um pacote apenas se aprovar.
           </DialogDescription>
         </DialogHeader>
 
-        <div className="mt-1 space-y-2">
-          <div
-            role="group"
-            aria-label="Modalidade do plano"
-            className="grid grid-cols-3 gap-1.5 rounded-xl bg-muted p-1"
-          >
-            {PLAN_MODALITIES.map((option) => {
-              const active = option.id === modality;
-              return (
-                <button
-                  key={option.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setModality(option.id)}
-                  className={`rounded-lg px-3 py-2 text-xs font-semibold transition-all sm:text-sm ${
-                    active
-                      ? "bg-background text-foreground shadow-sm"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {option.label}
-                </button>
-              );
-            })}
-          </div>
-          {activeModality && (
-            <p className="text-center text-xs text-muted-foreground">
-              {activeModality.description}
-            </p>
-          )}
-        </div>
-
         <div className="mt-2 grid gap-4 md:grid-cols-3">
-          {PLANS.map((plan, index) => (
+          {PLANS.map((plan) => (
             <div
               key={plan.id}
               className={`flex flex-col rounded-2xl border p-5 ${
@@ -226,20 +187,12 @@ export function PlansModal({ open, onOpenChange, onStartFreeTrial }: PlansModalP
                 </span>
               </div>
               <h3 className="mt-2 font-display text-lg font-bold text-foreground">{plan.name}</h3>
-              <p className="text-xs text-muted-foreground">
-                {plan.lessons} · {modality}
-              </p>
+              <p className="text-xs text-muted-foreground">{plan.lessons}</p>
               <p className="mt-4 font-display text-3xl font-extrabold text-foreground">
-                {plan.prices[modality]}
+                {plan.pricePerLesson}
                 <span className="text-sm font-normal text-muted-foreground"> / aula</span>
               </p>
               <ul className="mt-4 flex-1 space-y-2 text-xs text-muted-foreground">
-                {activeModality && (
-                  <li className="flex items-start gap-2 font-medium text-foreground">
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
-                    <span>{activeModality.highlightFeature}</span>
-                  </li>
-                )}
                 {plan.features.map((feat) => (
                   <li key={feat} className="flex items-start gap-2">
                     <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
@@ -252,7 +205,7 @@ export function PlansModal({ open, onOpenChange, onStartFreeTrial }: PlansModalP
                 variant={plan.highlighted ? "default" : "outline"}
                 className="mt-5 w-full rounded-xl font-semibold"
               >
-                {`${modality}: Plano ${index + 1}`}
+                Testar aula grátis
               </Button>
             </div>
           ))}

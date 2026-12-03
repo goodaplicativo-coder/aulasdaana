@@ -9,3 +9,9 @@
 - [x] Textos gerais (hero, como funciona, planos, rodapé, navegação, metadados) no singular
 - [x] Testes: cobrir professora única com as 3 matérias e plano por nível
 - [x] Verificar build + interface no navegador
+
+## Retornar como estava (pedido de 2026-12-03)
+
+- [x] Desfazer as três modalidades (Online, Presencial, Residencial) nos planos: um único preço por aula
+- [x] Corrigir os erros que quebravam a prévia (site-content, admin, index, dependência do Supabase)
+- [ ] Validar a prévia no navegador depois do build

@@ -9,8 +9,8 @@ export interface SiteContent {
   };
 }
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+const SUPABASE_URL = import.meta.env["VITE_SUPABASE_URL"];
+const SUPABASE_KEY = import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
 const SESSION_KEY = "aulas-ana-admin-session";
 
 export function hasSupabaseConfig() {
@@ -36,7 +36,7 @@ export async function loadSiteContent(): Promise<SiteContent | null> {
   return rows[0]?.content ?? null;
 }
 
-export function readAdminSession(): { access_token: string; refresh_token?: string } | null {
+export function readAdminSession(): { access_token: string; refresh_token?: string | undefined } | null {
   if (typeof window === "undefined") return null;
   const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
   const accessToken = hash.get("access_token");
@@ -79,7 +79,7 @@ export async function signInAdmin(email: string, password: string) {
   return { access_token: data.access_token, refresh_token: data.refresh_token };
 }
 
-export function saveAdminSession(session: { access_token: string; refresh_token?: string }) {
+export function saveAdminSession(session: { access_token: string; refresh_token?: string | undefined }) {
   if (typeof window !== "undefined") {
     window.localStorage.setItem(SESSION_KEY, JSON.stringify(session));
   }

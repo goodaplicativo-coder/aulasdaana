@@ -74,6 +74,10 @@ function Index() {
     loadSiteContent().then(setSiteContent).catch((error) => console.error("Falha ao carregar conteúdo do site:", error));
   }, []);
 
+  const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
+
   const handleScheduleForSubject = (subject: Subject) => {
     setActiveBooking({ teacher: TEACHER, subject });
   };
