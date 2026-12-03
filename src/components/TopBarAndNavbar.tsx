@@ -5,20 +5,16 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 
 
 interface TopBarAndNavbarProps {
-  bookingsCount: number;
   onOpenPlans: () => void;
   onOpenDiagnostic: () => void;
-  onOpenPortal: () => void;
   onOpenGuidance: () => void;
   brandName: string;
   promoBarText: string;
 }
 
 export function TopBarAndNavbar({
-  bookingsCount,
   onOpenPlans,
   onOpenDiagnostic,
-  onOpenPortal,
   onOpenGuidance,
   brandName,
   promoBarText,
@@ -95,15 +91,6 @@ export function TopBarAndNavbar({
         </div>
 
         <div className="flex items-center gap-2">
-          <Button onClick={onOpenPortal} size="sm" className="hidden rounded-xl px-4 font-semibold shadow-cta lg:inline-flex">
-            Portal do Aluno
-            {bookingsCount > 0 && (
-              <span className="ml-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary-foreground/20 px-1.5 text-xs font-bold">
-                {bookingsCount}
-              </span>
-            )}
-          </Button>
-
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
               <Button variant="outline" size="icon" aria-label="Abrir menu" className="rounded-xl lg:hidden">
@@ -151,17 +138,6 @@ export function TopBarAndNavbar({
                 >
                   Fale Conosco
                 </Button>
-                <div className="mt-3 border-t border-border pt-4">
-                  <Button
-                    className="w-full rounded-xl font-semibold"
-                    onClick={() => {
-                      setMobileOpen(false);
-                      onOpenPortal();
-                    }}
-                  >
-                    Portal do Aluno {bookingsCount > 0 ? `(${bookingsCount})` : ""}
-                  </Button>
-                </div>
               </div>
             </SheetContent>
           </Sheet>
