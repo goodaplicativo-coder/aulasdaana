@@ -134,7 +134,7 @@ export const FAQ_ITEMS = [
   {
     question: "Posso remarcar ou cancelar minha aula se surgir um imprevisto?",
     answer:
-      "Sim! Você pode remarcar ou cancelar gratuitamente com até 6 horas de antecedência pelo WhatsApp ou pelo Portal do Aluno.",
+      "Sim! Você pode remarcar ou cancelar gratuitamente com até 6 horas de antecedência pelo WhatsApp.",
   },
 ];
 
