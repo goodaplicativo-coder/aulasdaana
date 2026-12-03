@@ -39,7 +39,7 @@ export const TEACHER: Teacher = {
   name: "Professora Ana",
   subjects: ["Matemática", "Química", "Física"],
   credentials: "Graduada em Matemática com especialização em cálculo 1, Matemática Aplicada e Ensino de Física e Química.",
-  bio: "Dou as três matérias na mesma lousa porque elas se explicam: a base de Matemática destrava a Química e a Física. Cada aula começa pelo que você já sabe, termina com os exercícios resolvidos passo a passo e com o PDF da lousa salvo.",
+  bio: "Experiência desde de 2006 com sistema de Ensino Poliedro e Etapa. Tenho segunda Licenciatura em Química. Atualmente sou professora de Física em Ensino Fundamental II e Ensino Médio Sistema Etapa e Sistema Poliedro em escola particular e professora de Química Ensino Fundamental II em escola particular.",
   photo: profAnaImg,
   tags: ["Matemática", "Química", "Física", "ENEM e Fuvest", "Reforço Escolar"],
   levels: ["Ensino Fundamental", "Ensino Médio", "ENEM e Vestibulares", "Cálculo e Ensino Superior"],
