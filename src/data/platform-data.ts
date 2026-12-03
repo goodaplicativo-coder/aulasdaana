@@ -144,6 +144,7 @@ export interface PlanItem {
   lessons: string;
   discount: string;
   pricePerLesson: string;
+  ctaLabel: string;
   highlighted?: boolean;
   features: string[];
 }
@@ -156,6 +157,7 @@ export const PLANS: PlanItem[] = [
     lessons: "4 aulas/mês (1h cada)",
     discount: "10% OFF",
     pricePerLesson: "R$ 89",
+    ctaLabel: "Plano 1",
     features: [
       "A mesma professora em todas as aulas",
       "Resolução passo a passo das suas dúvidas",
@@ -169,6 +171,7 @@ export const PLANS: PlanItem[] = [
     lessons: "12 aulas (3 meses)",
     discount: "23% OFF",
     pricePerLesson: "R$ 76",
+    ctaLabel: "Plano 2",
     highlighted: true,
     features: [
       "Combine Matemática, Química e Física no mesmo pacote",
@@ -183,6 +186,7 @@ export const PLANS: PlanItem[] = [
     lessons: "8 aulas/mês (1h cada)",
     discount: "16% OFF",
     pricePerLesson: "R$ 82",
+    ctaLabel: "Plano 3",
     features: [
       "2 encontros semanais individuais",
       "Resolução das suas listas e provas anteriores",

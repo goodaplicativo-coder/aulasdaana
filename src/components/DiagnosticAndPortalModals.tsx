@@ -216,7 +216,7 @@ export function PlansModal({ open, onOpenChange, onSelectPlan }: PlansModalProps
                   "h-11 group-hover:bg-primary group-hover:text-primary-foreground",
                 )}
               >
-                Testar aula grátis
+                {plan.ctaLabel}
               </span>
             </button>
           ))}

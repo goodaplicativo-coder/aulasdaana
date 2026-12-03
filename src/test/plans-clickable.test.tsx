@@ -9,9 +9,11 @@ describe("Aulas da Ana: planos clicáveis", () => {
     const onSelectPlan = vi.fn();
     render(<PlansModal open onOpenChange={() => {}} onSelectPlan={onSelectPlan} />);
 
-    PLANS.forEach((plan) => {
+    PLANS.forEach((plan, idx) => {
+      expect(plan.ctaLabel).toBe(`Plano ${idx + 1}`);
       const card = screen.getByRole("button", { name: new RegExp(plan.name, "i") });
       expect(card).toBeEnabled();
+      expect(card).toHaveTextContent(plan.ctaLabel);
       fireEvent.click(card);
       expect(onSelectPlan).toHaveBeenLastCalledWith(expect.objectContaining({ id: plan.id }));
     });
