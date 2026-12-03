@@ -46,12 +46,16 @@ export const Route = createFileRoute("/")({
           "Aulas particulares e reforço escolar 100% online de Matemática, Química e Física com uma única professora acompanhando você.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://aulasdaana.lovable.app/" },
       { property: "og:image", content: "https://aulasdaana.lovable.app/share-logo.png" },
-      { property: "og:image:width", content: "1200" },
+      { property: "og:image:width", content: "400" },
       { property: "og:image:height", content: "210" },
       { property: "og:image:type", content: "image/png" },
+      { property: "og:image:alt", content: "Logotipo Aulas da Ana" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://raw.githubusercontent.com/goodaplicativo-coder/aulasdaana/main/public/share-logo.png" },
+      { name: "twitter:title", content: `${BRAND_NAME} — Aulas particulares de Matemática, Química e Física` },
+      { name: "twitter:description", content: "Aulas particulares online de Matemática, Química e Física." },
+      { name: "twitter:image", content: "https://aulasdaana.lovable.app/share-logo.png" },
     ],
   }),
   component: Index,
@@ -144,8 +148,6 @@ function Index() {
         open={plansOpen}
         onOpenChange={setPlansOpen}
       />
-
-
     </div>
   );
 }
