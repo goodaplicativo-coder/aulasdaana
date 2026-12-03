@@ -17,7 +17,6 @@ export function TopBarAndNavbar({
   onOpenPlans,
   onOpenDiagnostic,
   onOpenGuidance,
-  onOpenBooking,
   brandName,
   promoBarText,
 }: TopBarAndNavbarProps) {
@@ -75,9 +74,6 @@ export function TopBarAndNavbar({
         </a>
 
         <div className="hidden items-center gap-6 text-sm font-medium text-muted-foreground lg:flex">
-          <button type="button" onClick={onOpenBooking} className="transition-colors hover:text-foreground">
-            Agendar Aula
-          </button>
           <button type="button" onClick={onOpenPlans} className="transition-colors hover:text-foreground">
             Planos &amp; Pacotes
           </button>
@@ -104,16 +100,6 @@ export function TopBarAndNavbar({
                 <SheetTitle className="text-left font-display">{brandName}</SheetTitle>
               </SheetHeader>
               <div className="mt-6 flex flex-col gap-2">
-                <Button
-                  variant="ghost"
-                  className="justify-start"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    onOpenBooking();
-                  }}
-                >
-                  Agendar Aula
-                </Button>
                 <Button
                   variant="ghost"
                   className="justify-start"
