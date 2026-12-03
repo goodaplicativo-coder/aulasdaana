@@ -1,4 +1,4 @@
-import { Calendar, CheckCircle2, GraduationCap } from "lucide-react";
+import { CheckCircle2, GraduationCap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -14,13 +14,12 @@ import {
 } from "@/data/platform-data";
 
 interface TeacherAndFaqProps {
-  onBook: (teacher: Teacher) => void;
   teacherName: string;
   teacherCredentials: string;
   teacherBio: string;
 }
 
-export function TeacherAndFaq({ onBook, teacherName, teacherCredentials, teacherBio }: TeacherAndFaqProps) {
+export function TeacherAndFaq({ teacherName, teacherCredentials, teacherBio }: TeacherAndFaqProps) {
   return (
     <>
       <section id="professora" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
@@ -89,15 +88,6 @@ export function TeacherAndFaq({ onBook, teacherName, teacherCredentials, teacher
               ))}
             </div>
 
-            <div className="mt-auto pt-6">
-              <Button
-                onClick={() => onBook(TEACHER)}
-                className="h-11 w-full rounded-xl font-semibold shadow-cta sm:w-auto sm:px-8"
-              >
-                <Calendar className="mr-2 h-4 w-4" />
-                Agendar aula gratuita
-              </Button>
-            </div>
           </div>
         </div>
       </section>
