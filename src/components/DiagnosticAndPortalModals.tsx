@@ -13,7 +13,6 @@ import {
   DIAGNOSTIC_QUESTIONS,
   PLANS,
   SUBJECT_STYLES,
-  type PlanItem,
   type Subject,
 } from "@/data/platform-data";
 import type { BookedClass } from "@/lib/bookings-storage";
@@ -156,10 +155,9 @@ export function DiagnosticModal({
 interface PlansModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onSelectPlan: (plan: PlanItem) => void;
 }
 
-export function PlansModal({ open, onOpenChange, onSelectPlan }: PlansModalProps) {
+export function PlansModal({ open, onOpenChange }: PlansModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl sm:max-w-3xl">
@@ -168,23 +166,19 @@ export function PlansModal({ open, onOpenChange, onSelectPlan }: PlansModalProps
             Planos &amp; Pacotes ENEM e Vestibulares 2027
           </DialogTitle>
           <DialogDescription>
-            Toque em um plano para escolher e agendar sua aula experimental gratuita.
+            Confira os detalhes dos planos disponíveis.
           </DialogDescription>
         </DialogHeader>
 
         <div className="mt-2 grid gap-4 md:grid-cols-3">
           {PLANS.map((plan) => (
-            <button
+            <div
               key={plan.id}
-              type="button"
-              onClick={() => onSelectPlan(plan)}
-              aria-label={`Escolher o plano ${plan.name}`}
               className={cn(
-                "group flex cursor-pointer flex-col rounded-2xl border p-5 text-left transition-all",
-                "hover:-translate-y-0.5 hover:shadow-card-soft focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/45",
+                "flex flex-col rounded-2xl border p-5 text-left",
                 plan.highlighted
                   ? "border-primary bg-math-soft/35 shadow-card-soft"
-                  : "border-border bg-card hover:border-primary/45",
+                  : "border-border bg-card",
               )}
             >
               <span className="flex items-center justify-between gap-2">
@@ -218,7 +212,7 @@ export function PlansModal({ open, onOpenChange, onSelectPlan }: PlansModalProps
               >
                 {plan.ctaLabel}
               </span>
-            </button>
+            </div>
           ))}
         </div>
       </DialogContent>
