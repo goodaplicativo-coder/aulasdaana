@@ -1,56 +1,13 @@
-import { ArrowRight, ClipboardCheck, UserCheck } from "lucide-react";
+import { ArrowRight, ClipboardCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface SchedulingAndDiagnosticProps {
-  onOpenProfile: () => void;
   onOpenDiagnostic: () => void;
 }
 
-export function SchedulingAndDiagnostic({
-  onOpenProfile,
-  onOpenDiagnostic,
-}: SchedulingAndDiagnosticProps) {
+export function SchedulingAndDiagnostic({ onOpenDiagnostic }: SchedulingAndDiagnosticProps) {
   return (
     <>
-      <section id="como-agendar" className="border-y border-border/70 bg-surface py-14 lg:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="max-w-2xl">
-            <h2 className="font-display text-2xl font-bold text-foreground sm:text-3xl">
-              Como você prefere agendar?
-            </h2>
-            <p className="mt-2 text-muted-foreground">
-              Escolha o caminho mais prático para marcar sua aula experimental gratuita de 1 hora.
-            </p>
-          </div>
-
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            <button
-              type="button"
-              onClick={onOpenProfile}
-              className="group flex flex-col justify-between rounded-2xl border border-border bg-background p-6 text-left shadow-card-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-math/50"
-            >
-              <div>
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-math-soft text-math-foreground">
-                  <UserCheck className="h-5 w-5" />
-                </span>
-                <h3 className="mt-4 font-display text-lg font-bold text-foreground">
-                  Conhecer a professora
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  Veja a formação, as três matérias e a didática da professora que vai acompanhar
-                  você do diagnóstico ao dia da prova.
-                </p>
-              </div>
-              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-                Ver o perfil
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </span>
-            </button>
-
-          </div>
-        </div>
-      </section>
-
       <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
         <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-primary/20 bg-math-soft/70 p-6 sm:p-8 md:flex-row md:items-center">
           <div className="flex items-start gap-4">
