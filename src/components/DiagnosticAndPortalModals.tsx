@@ -248,10 +248,7 @@ export function PlansModal({ open, onOpenChange, onStartFreeTrial }: PlansModalP
                 ))}
               </ul>
               <Button
-                onClick={() => {
-                  onOpenChange(false);
-                  onStartFreeTrial();
-                }}
+                disabled
                 variant={plan.highlighted ? "default" : "outline"}
                 className="mt-5 w-full rounded-xl font-semibold"
               >
