@@ -118,7 +118,6 @@ function Index() {
         />
 
         <TeacherAndFaq
-          onBook={(teacher) => setActiveBooking({ teacher })}
           teacherName={siteContent?.teacher.name ?? TEACHER.name}
           teacherCredentials={siteContent?.teacher.credentials ?? TEACHER.credentials}
           teacherBio={siteContent?.teacher.bio ?? TEACHER.bio}
