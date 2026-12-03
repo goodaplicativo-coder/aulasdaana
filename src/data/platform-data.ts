@@ -38,7 +38,7 @@ export const TEACHER: Teacher = {
   id: "ana",
   name: "Professora Ana",
   subjects: ["Matemática", "Química", "Física"],
-  credentials: "Licenciada em Matemática pela USP e Mestre em Ensino de Ciências",
+  credentials: "Graduada em Matemática com especialização em cálculo 1, Matemática Aplicada e Ensino de Física e Química.",
   bio: "Dou as três matérias na mesma lousa porque elas se explicam: a base de Matemática destrava a Química e a Física. Cada aula começa pelo que você já sabe, termina com os exercícios resolvidos passo a passo e com o PDF da lousa salvo.",
   photo: profAnaImg,
   tags: ["Matemática", "Química", "Física", "ENEM e Fuvest", "Reforço Escolar"],
