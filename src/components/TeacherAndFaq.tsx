@@ -58,7 +58,7 @@ export function TeacherAndFaq({ teacherName, teacherCredentials, teacherBio }: T
               </span>
               <div>
                 <h3 className="font-display text-lg font-bold text-foreground">{teacherName}</h3>
-                <p className="mt-0.5 text-sm font-medium text-muted-foreground">
+                <p className="mt-0.5 text-sm font-bold leading-relaxed text-foreground">
                   {teacherCredentials}
                 </p>
               </div>
