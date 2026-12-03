@@ -104,16 +104,7 @@ export function FooterAndWhatsApp({
         </div>
       </footer>
 
-      <a
-        href={buildWhatsAppUrl("Olá! Gostaria de agendar uma aula de Exatas.", whatsappNumber)}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Abrir conversa pelo WhatsApp"
-        className="fixed bottom-5 right-5 z-50 flex h-14 items-center gap-2.5 rounded-full bg-whatsapp px-5 font-semibold text-whatsapp-foreground shadow-lg transition-transform hover:scale-105"
-      >
-        <MessageCircle className="h-6 w-6" />
-        <span className="hidden text-sm sm:inline">WhatsApp</span>
-      </a>
+
     </>
   );
 }
