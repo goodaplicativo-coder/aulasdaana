@@ -16,7 +16,7 @@ export function HeroAndHowItWorks({ onOpenPlans }: { onOpenPlans: () => void }) 
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:py-20">
           <div className="lg:col-span-12">
             <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-              Agende sua aula de Exatas.
+              Aulas de Matemática, Química e Física.
             </h1>
 
             <p className="mt-4 max-w-xl text-lg font-semibold leading-relaxed text-foreground sm:text-xl">
