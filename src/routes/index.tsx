@@ -21,7 +21,6 @@ import {
   type Subject,
   type Teacher,
 } from "@/data/platform-data";
-import { loadSiteContent, type SiteContent } from "@/lib/site-content";
 import {
   loadBookings,
   saveBooking,
@@ -63,7 +62,6 @@ interface ActiveBookingState {
 
 function Index() {
   const [bookings, setBookings] = useState<BookedClass[]>([]);
-  const [siteContent, setSiteContent] = useState<SiteContent | null>(null);
   const [activeBooking, setActiveBooking] = useState<ActiveBookingState | null>(null);
   const [guidanceOpen, setGuidanceOpen] = useState(false);
   const [diagnosticOpen, setDiagnosticOpen] = useState(false);
@@ -71,7 +69,6 @@ function Index() {
 
   useEffect(() => {
     setBookings(loadBookings());
-    loadSiteContent().then(setSiteContent).catch((error) => console.error("Falha ao carregar conteúdo do site:", error));
   }, []);
 
   const handleScheduleForSubject = (subject: Subject) => {
@@ -93,8 +90,8 @@ function Index() {
         onOpenDiagnostic={() => setDiagnosticOpen(true)}
         onOpenGuidance={() => setGuidanceOpen(true)}
         onOpenBooking={handleOpenBooking}
-        brandName={siteContent?.brandName ?? BRAND_NAME}
-        promoBarText={siteContent?.promoBarText ?? PROMO_BAR_TEXT}
+        brandName={BRAND_NAME}
+        promoBarText={PROMO_BAR_TEXT}
       />
 
       <main>
@@ -105,9 +102,9 @@ function Index() {
         />
 
         <TeacherAndFaq
-          teacherName={siteContent?.teacher.name ?? TEACHER.name}
-          teacherCredentials={siteContent?.teacher.credentials ?? TEACHER.credentials}
-          teacherBio={siteContent?.teacher.bio ?? TEACHER.bio}
+          teacherName={TEACHER.name}
+          teacherCredentials={TEACHER.credentials}
+          teacherBio={TEACHER.bio}
         />
       </main>
 
@@ -116,8 +113,8 @@ function Index() {
         onOpenDiagnostic={() => setDiagnosticOpen(true)}
         onOpenGuidance={() => setGuidanceOpen(true)}
         onOpenBooking={handleOpenBooking}
-        brandName={siteContent?.brandName ?? BRAND_NAME}
-        whatsappNumber={siteContent?.whatsappNumber ?? WHATSAPP_NUMBER}
+        brandName={BRAND_NAME}
+        whatsappNumber={WHATSAPP_NUMBER}
       />
 
       <BookingModal
