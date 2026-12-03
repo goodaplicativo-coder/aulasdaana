@@ -210,7 +210,7 @@ export function PlansModal({ open, onOpenChange, onStartFreeTrial }: PlansModalP
         </div>
 
         <div className="mt-2 grid gap-4 md:grid-cols-3">
-          {PLANS.map((plan) => (
+          {PLANS.map((plan, index) => (
             <div
               key={plan.id}
               className={`flex flex-col rounded-2xl border p-5 ${
@@ -255,7 +255,7 @@ export function PlansModal({ open, onOpenChange, onStartFreeTrial }: PlansModalP
                 variant={plan.highlighted ? "default" : "outline"}
                 className="mt-5 w-full rounded-xl font-semibold"
               >
-                Testar aula grátis
+                {`${modality}: Plano ${index + 1}`}
               </Button>
             </div>
           ))}
