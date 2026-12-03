@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { GraduationCap, Mail, MessageCircle, Phone, Send, X } from "lucide-react";
-import { BRAND_NAME, buildWhatsAppUrl } from "@/data/platform-data";
+import { BRAND_NAME } from "@/data/platform-data";
 
 interface FooterAndWhatsAppProps {
   onOpenPlans: () => void;
@@ -129,7 +129,7 @@ export function FooterAndWhatsApp({
               {WHATSAPP_OPTIONS.map((item) => (
                 <a
                   key={item.label}
-                  href={buildWhatsAppUrl(item.message, whatsappNumber)}
+                  href={`https://web.whatsapp.com/send?phone=${whatsappNumber}&text=${encodeURIComponent(item.message)}`}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center justify-between gap-2 rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-whatsapp/50 hover:bg-chemistry-soft/50"
