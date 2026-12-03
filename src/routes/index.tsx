@@ -12,7 +12,6 @@ import {
 import {
   DiagnosticModal,
   PlansModal,
-  PortalModal,
 } from "@/components/DiagnosticAndPortalModals";
 import { FooterAndWhatsApp } from "@/components/FooterAndWhatsApp";
 import {
@@ -71,7 +70,6 @@ function Index() {
   const [guidanceOpen, setGuidanceOpen] = useState(false);
   const [diagnosticOpen, setDiagnosticOpen] = useState(false);
   const [plansOpen, setPlansOpen] = useState(false);
-  const [portalOpen, setPortalOpen] = useState(false);
 
   useEffect(() => {
     setBookings(loadBookings());
@@ -98,10 +96,8 @@ function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <TopBarAndNavbar
-        bookingsCount={bookings.length}
         onOpenPlans={() => setPlansOpen(true)}
         onOpenDiagnostic={() => setDiagnosticOpen(true)}
-        onOpenPortal={() => setPortalOpen(true)}
         onOpenGuidance={() => setGuidanceOpen(true)}
         brandName={siteContent?.brandName ?? BRAND_NAME}
         promoBarText={siteContent?.promoBarText ?? PROMO_BAR_TEXT}
@@ -128,7 +124,6 @@ function Index() {
         onOpenPlans={() => setPlansOpen(true)}
         onOpenDiagnostic={() => setDiagnosticOpen(true)}
         onOpenGuidance={() => setGuidanceOpen(true)}
-        onOpenPortal={() => setPortalOpen(true)}
         brandName={siteContent?.brandName ?? BRAND_NAME}
         whatsappNumber={siteContent?.whatsappNumber ?? WHATSAPP_NUMBER}
       />
