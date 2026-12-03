@@ -1,10 +1,5 @@
-import { ArrowDown, CheckCircle2, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { CheckCircle2, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-
-interface HeroAndHowItWorksProps {
-  onScrollToSchedule: () => void;
-}
 
 const HERO_CHECKS = [
   "100% Focado em seu Resultado",
@@ -14,7 +9,7 @@ const HERO_CHECKS = [
 ];
 
 
-export function HeroAndHowItWorks({ onScrollToSchedule }: HeroAndHowItWorksProps) {
+export function HeroAndHowItWorks() {
   return (
     <>
       <section id="inicio" className="relative overflow-hidden border-b border-border/70 bg-grid-scientific">
@@ -52,16 +47,6 @@ export function HeroAndHowItWorks({ onScrollToSchedule }: HeroAndHowItWorksProps
               ))}
             </ul>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Button
-                size="lg"
-                onClick={onScrollToSchedule}
-                className="h-12 rounded-xl px-6 text-base font-semibold shadow-cta"
-              >
-                Escolher minha aula gratuita
-                <ArrowDown className="ml-2 h-4 w-4" />
-              </Button>
-            </div>
           </div>
 
         </div>
