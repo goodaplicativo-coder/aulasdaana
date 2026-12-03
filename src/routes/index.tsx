@@ -141,7 +141,6 @@ function Index() {
       <PlansModal
         open={plansOpen}
         onOpenChange={setPlansOpen}
-        onSelectPlan={handleOpenBooking}
       />
 
 
