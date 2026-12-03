@@ -34,7 +34,6 @@ export function FooterAndWhatsApp({
   onOpenPlans,
   onOpenDiagnostic,
   onOpenGuidance,
-  onOpenBooking,
   brandName,
   whatsappNumber,
 }: FooterAndWhatsAppProps) {
@@ -61,11 +60,6 @@ export function FooterAndWhatsApp({
               Links úteis
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-primary-foreground/75">
-              <li>
-                <button type="button" onClick={onOpenBooking} className="hover:text-primary-foreground">
-                  Agendar Aula
-                </button>
-              </li>
               <li>
                 <button type="button" onClick={onOpenPlans} className="hover:text-primary-foreground">
                   Planos &amp; Pacotes 2027
