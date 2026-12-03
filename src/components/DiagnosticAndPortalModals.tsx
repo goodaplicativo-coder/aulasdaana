@@ -156,10 +156,9 @@ export function DiagnosticModal({
 interface PlansModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onSelectPlan: () => void;
 }
 
-export function PlansModal({ open, onOpenChange, onSelectPlan }: PlansModalProps) {
+export function PlansModal({ open, onOpenChange }: PlansModalProps) {
   const [modality, setModality] = useState<PlanModality>("Online");
   const activeModality =
     PLAN_MODALITIES.find((item) => item.id === modality) ?? PLAN_MODALITIES[0];
@@ -248,10 +247,8 @@ export function PlansModal({ open, onOpenChange, onSelectPlan }: PlansModalProps
                 ))}
               </ul>
               <Button
-                onClick={() => {
-                  onOpenChange(false);
-                  onSelectPlan();
-                }}
+                type="button"
+                disabled
                 variant={plan.highlighted ? "default" : "outline"}
                 className="mt-5 w-full rounded-xl font-semibold"
               >
