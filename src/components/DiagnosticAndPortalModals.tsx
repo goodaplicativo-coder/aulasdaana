@@ -160,6 +160,7 @@ interface PlansModalProps {
 
 export function PlansModal({ open, onOpenChange }: PlansModalProps) {
   const [modality, setModality] = useState<PlanModality>("Online");
+  const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
   const activeModality =
     PLAN_MODALITIES.find((item) => item.id === modality) ?? PLAN_MODALITIES[0];
 
@@ -209,13 +210,17 @@ export function PlansModal({ open, onOpenChange }: PlansModalProps) {
         </div>
 
         <div className="mt-2 grid gap-4 md:grid-cols-3">
-          {PLANS.map((plan, index) => (
+          {PLANS.map((plan, index) => {
+            const selected = selectedPlan === plan.id;
+            return (
             <div
               key={plan.id}
-              className={`flex flex-col rounded-2xl border p-5 ${
-                plan.highlighted
-                  ? "border-primary bg-math-soft/35 shadow-card-soft"
-                  : "border-border bg-card"
+              className={`flex flex-col rounded-2xl border p-5 transition-all ${
+                selected
+                  ? "border-primary bg-math-soft/35 shadow-card-soft ring-2 ring-primary/20"
+                  : plan.highlighted
+                    ? "border-primary/50 bg-math-soft/20"
+                    : "border-border bg-card"
               }`}
             >
               <div className="flex items-center justify-between gap-2">
@@ -248,14 +253,16 @@ export function PlansModal({ open, onOpenChange }: PlansModalProps) {
               </ul>
               <Button
                 type="button"
-                disabled
-                variant={plan.highlighted ? "default" : "outline"}
+                aria-pressed={selected}
+                onClick={() => setSelectedPlan(plan.id)}
+                variant={selected ? "default" : "outline"}
                 className="mt-5 w-full rounded-xl font-semibold"
               >
                 {`${modality}: Plano ${index + 1}`}
               </Button>
             </div>
-          ))}
+            );
+          })}
         </div>
       </DialogContent>
     </Dialog>
