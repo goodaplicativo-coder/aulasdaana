@@ -1,6 +1,5 @@
-import { useState } from "react";
-import { GraduationCap, Mail, MessageCircle, Phone, Send, X } from "lucide-react";
-import { BRAND_NAME } from "@/data/platform-data";
+import { GraduationCap, Mail, MessageCircle, Phone } from "lucide-react";
+import { BRAND_NAME, buildWhatsAppUrl } from "@/data/platform-data";
 
 interface FooterAndWhatsAppProps {
   onOpenPlans: () => void;
@@ -37,8 +36,6 @@ export function FooterAndWhatsApp({
   brandName,
   whatsappNumber,
 }: FooterAndWhatsAppProps) {
-  const [whatsOpen, setWhatsOpen] = useState(false);
-
   return (
     <>
       <footer id="rodape" className="border-t border-border bg-foreground text-primary-foreground">
@@ -107,51 +104,16 @@ export function FooterAndWhatsApp({
         </div>
       </footer>
 
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
-        {whatsOpen && (
-          <div className="w-80 overflow-hidden rounded-2xl border border-border bg-card shadow-card-soft animate-in fade-in slide-in-from-bottom-2">
-            <div className="flex items-center justify-between bg-whatsapp px-4 py-3 text-whatsapp-foreground">
-              <div>
-                <p className="font-display text-sm font-bold">Atendimento {BRAND_NAME}</p>
-                <p className="text-xs opacity-90">Escolha um assunto para falar no WhatsApp</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setWhatsOpen(false)}
-                aria-label="Fechar menu do WhatsApp"
-                className="rounded-lg p-1 hover:bg-primary-foreground/15"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="space-y-2 p-3">
-              {WHATSAPP_OPTIONS.map((item) => (
-                <a
-                  key={item.label}
-                  href={`https://web.whatsapp.com/send?phone=${whatsappNumber}&text=${encodeURIComponent(item.message)}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center justify-between gap-2 rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-whatsapp/50 hover:bg-chemistry-soft/50"
-                >
-                  <span>{item.label}</span>
-                  <Send className="h-3.5 w-3.5 shrink-0 text-whatsapp" />
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
-
-        <button
-          type="button"
-          onClick={() => setWhatsOpen((prev) => !prev)}
-          aria-label="Abrir atendimento pelo WhatsApp"
-          className="flex h-14 items-center gap-2.5 rounded-full bg-whatsapp px-5 font-semibold text-whatsapp-foreground shadow-lg transition-transform hover:scale-105"
-        >
-          <MessageCircle className="h-6 w-6" />
-          <span className="hidden text-sm sm:inline">WhatsApp</span>
-        </button>
-      </div>
+      <a
+        href={buildWhatsAppUrl("Olá! Gostaria de agendar uma aula de Exatas.", whatsappNumber)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Abrir conversa pelo WhatsApp"
+        className="fixed bottom-5 right-5 z-50 flex h-14 items-center gap-2.5 rounded-full bg-whatsapp px-5 font-semibold text-whatsapp-foreground shadow-lg transition-transform hover:scale-105"
+      >
+        <MessageCircle className="h-6 w-6" />
+        <span className="hidden text-sm sm:inline">WhatsApp</span>
+      </a>
     </>
   );
 }
