@@ -47,7 +47,7 @@ export function HeroAndHowItWorks({ onOpenPlans }: { onOpenPlans: () => void }) 
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-6 py-3.5 text-base font-bold text-white shadow-md transition-colors hover:bg-[#1ebe5d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
               >
                 <MessageCircle className="h-5 w-5" />
-                Gostaria de Maiores Informações.
+                Gostaria de mais Informações.
               </a>
             </div>
 
