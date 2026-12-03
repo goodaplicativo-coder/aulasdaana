@@ -1,5 +1,4 @@
 import { CheckCircle2, GraduationCap } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import {
   Accordion,
   AccordionContent,
@@ -10,7 +9,6 @@ import {
   FAQ_ITEMS,
   SUBJECT_STYLES,
   TEACHER,
-  type Teacher,
 } from "@/data/platform-data";
 
 interface TeacherAndFaqProps {
