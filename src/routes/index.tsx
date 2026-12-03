@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { toast } from "sonner";
 import { TopBarAndNavbar } from "@/components/TopBarAndNavbar";
 import { HeroAndHowItWorks } from "@/components/HeroAndHowItWorks";
 import { SchedulingAndDiagnostic } from "@/components/SchedulingAndDiagnostic";
@@ -25,7 +24,6 @@ import {
 import { loadSiteContent, type SiteContent } from "@/lib/site-content";
 import {
   loadBookings,
-  removeBooking,
   saveBooking,
   type BookedClass,
 } from "@/lib/bookings-storage";
@@ -88,11 +86,6 @@ function Index() {
     setBookings(saveBooking(booking));
   };
 
-  const handleCancelBooking = (id: string) => {
-    setBookings(removeBooking(id));
-    toast.info("Agendamento removido do Portal do Aluno.");
-  };
-
   return (
     <div className="min-h-screen bg-background text-foreground">
       <TopBarAndNavbar
@@ -152,13 +145,7 @@ function Index() {
         onStartFreeTrial={() => scrollToSection("professora")}
       />
 
-      <PortalModal
-        open={portalOpen}
-        onOpenChange={setPortalOpen}
-        bookings={bookings}
-        onCancelBooking={handleCancelBooking}
-        onScheduleNew={() => scrollToSection("professora")}
-      />
+
     </div>
   );
 }
