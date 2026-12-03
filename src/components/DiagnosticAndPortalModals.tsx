@@ -218,9 +218,7 @@ export function PlansModal({ open, onOpenChange }: PlansModalProps) {
               className={`flex flex-col rounded-2xl border p-5 transition-all ${
                 selected
                   ? "border-primary bg-math-soft/35 shadow-card-soft ring-2 ring-primary/20"
-                  : plan.highlighted
-                    ? "border-primary/50 bg-math-soft/20"
-                    : "border-border bg-card"
+                  : "border-border bg-card"
               }`}
             >
               <div className="flex items-center justify-between gap-2">
