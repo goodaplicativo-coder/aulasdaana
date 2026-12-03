@@ -1,4 +1,4 @@
-import { CheckCircle2, MessageCircle, Sparkles } from "lucide-react";
+import { BookOpen, CheckCircle2, MessageCircle, Sparkles } from "lucide-react";
 import { buildWhatsAppUrl } from "@/data/platform-data";
 import { Badge } from "@/components/ui/badge";
 
@@ -10,7 +10,7 @@ const HERO_CHECKS = [
 ];
 
 
-export function HeroAndHowItWorks() {
+export function HeroAndHowItWorks({ onOpenPlans }: { onOpenPlans: () => void }) {
   return (
     <>
       <section id="inicio" className="relative overflow-hidden border-b border-border/70 bg-grid-scientific">
@@ -58,6 +58,17 @@ export function HeroAndHowItWorks() {
                 <MessageCircle className="h-5 w-5" />
                 Agendar aula experimental pelo WhatsApp
               </a>
+            </div>
+
+            <div className="mt-4 flex justify-center">
+              <button
+                type="button"
+                onClick={onOpenPlans}
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-primary px-6 py-3 text-base font-bold text-primary transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              >
+                <BookOpen className="h-5 w-5" />
+                Conhecer os planos
+              </button>
             </div>
 
           </div>
